@@ -3,7 +3,8 @@
     <span id="open-menu-label" hidden>Open menu</span>
     <DialogTrigger
       aria-labelledby="open-menu-label"
-      class="slug squircle-xs border border-foreground px-3 py-2 before:content-['Menu'] md:hidden"
+      class="border-foreground before:content-['Menu'] md:hidden"
+      :class="toggle"
     />
     <DialogPortal>
       <DialogContent
@@ -12,18 +13,19 @@
         class="fixed inset-0 z-[70] focus:outline-none"
       >
         <motion.div
-          class="menu flex h-dvh w-screen flex-col justify-between overflow-y-auto bg-primary p-5 text-ink"
+          class="menu flex no-scrollbar h-dvh w-full flex-col justify-between overflow-y-auto bg-primary text-ink"
           :initial="{ clipPath: 'inset(0 0 100% 0)' }"
           :animate="{ clipPath: 'inset(0 0 0% 0)' }"
           :transition="{ duration: 0.5, ease: press }"
         >
           <DialogTitle class="sr-only">Menu</DialogTitle>
-          <div class="flex items-center justify-between">
+          <!-- Same row as SiteHeader, so Close lands exactly on top of Menu. -->
+          <div class="sheet !sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between bg-primary">
             <span class="slug">Design By Faizi</span>
-            <DialogClose class="slug squircle-xs border border-ink px-3 py-2">Close</DialogClose>
+            <DialogClose class="border-ink" :class="toggle">Close</DialogClose>
           </div>
           <motion.ul
-            class="my-8 flex flex-col gap-1"
+            class="sheet my-8 flex flex-col gap-1"
             :variants="stagger(0.05, 0.15)"
             initial="hidden"
             animate="show"
@@ -34,7 +36,7 @@
               </motion.div>
             </li>
           </motion.ul>
-          <div class="slug flex items-end justify-between gap-4">
+          <div class="sheet slug flex flex-wrap items-end justify-between gap-4 pb-5">
             <ThemeToggle />
             <a :href="`mailto:${site.email}`" class="text-right normal-case">{{ site.email }}</a>
           </div>
@@ -61,6 +63,9 @@ const site = useSite();
 
 const isOpen = ref(false);
 const links = [{ name: "Home", to: "/" }, ...navLinks, { name: "Contact", to: "/contact" }];
+
+// Menu and Close share one fixed size, so the button doesn't change when it's pressed.
+const toggle = "slug squircle-xs flex h-9 w-18 shrink-0 items-center justify-center border";
 
 const line = {
   hidden: { y: "105%" },
