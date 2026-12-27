@@ -3,15 +3,20 @@
     <article>
       <header class="sheet overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16">
         <CropMarks />
-        <div class="slug flex flex-wrap items-center gap-x-5 gap-y-1">
+        <ProjectSign
+          v-if="project!.emblem"
+          :emblem="project!.emblem"
+          class="sign absolute top-20 -right-[14vw] h-[58vw] w-[80vw] md:top-24 md:right-[4vw] md:h-[min(27vw,58%)] md:w-[44vw]"
+        />
+        <div class="slug relative flex flex-wrap items-center gap-x-5 gap-y-1">
           <NuxtLink to="/projects" class="hover:text-rose-ink">
             <Icon name="lucide:arrow-left" class="mr-1 inline size-3.5" />Work
           </NuxtLink>
           <span class="text-rose-ink">No. {{ String(position + 1).padStart(2, "0") }}</span>
           <span>{{ project!.type }}</span>
         </div>
-        <RiseText :text="project!.title" as="h1" :class="['display mt-8', titleSize]" />
-        <div class="mt-8 grid items-end gap-8 md:mt-10 md:grid-cols-12">
+        <RiseText :text="project!.title" as="h1" :class="['display relative mt-8', titleSize, project!.emblem && 'md:max-w-[62vw]']" />
+        <div class="relative mt-8 grid items-end gap-8 md:mt-10 md:grid-cols-12">
           <p class="font-serif text-2xl leading-snug text-pretty md:col-span-7 md:text-4xl">{{ project!.description }}</p>
           <div v-if="project!.url || source" class="flex flex-wrap gap-4 md:col-span-5 md:justify-end">
             <Button v-if="project!.url" as="a" :href="project!.url" target="_blank" rel="noopener noreferrer" variant="rose">
@@ -177,3 +182,16 @@ useHead({
   ],
 });
 </script>
+
+<style scoped>
+/* Fades out towards the headline, so the words always stay readable. */
+.sign {
+  mask-image: linear-gradient(to right, transparent 5%, rgb(0 0 0 / 35%) 45%, #000 75%);
+}
+
+@media (max-width: 47.99rem) {
+  .sign {
+    opacity: 0.4;
+  }
+}
+</style>

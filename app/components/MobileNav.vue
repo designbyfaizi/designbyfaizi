@@ -13,7 +13,7 @@
         class="fixed inset-0 z-[70] focus:outline-none"
       >
         <motion.div
-          class="menu flex no-scrollbar h-dvh w-full flex-col justify-between overflow-y-auto bg-primary text-ink"
+          class="menu flex no-scrollbar h-dvh w-full flex-col justify-between overflow-y-auto bg-primary text-ink [--knob:var(--color-ink)]"
           :initial="{ clipPath: 'inset(0 0 100% 0)' }"
           :animate="{ clipPath: 'inset(0 0 0% 0)' }"
           :transition="{ duration: 0.5, ease: press }"

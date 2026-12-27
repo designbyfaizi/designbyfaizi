@@ -18,18 +18,18 @@
         @drag-end="endDrag"
       >
         <li v-for="(art, index) in artworks" :key="art.stem" class="w-[62vw] shrink-0 sm:w-[38vw] md:w-[24vw]">
-          <NuxtLink to="/art" draggable="false" class="group relative block" @click.capture="blockClickAfterDrag">
+          <NuxtLink to="/art" draggable="false" class="group relative block" @click.capture="(event: MouseEvent) => openArt(event, index)" @pointerenter="lightbox?.warm(index)">
             <div class="squircle relative aspect-square overflow-visible bg-white">
               <NuxtImg
                 format="webp"
                 :src="art.image"
+                :data-thumb="art.stem"
                 :alt="`${art.title}, ${art.description}`"
                 width="640"
                 loading="lazy"
                 draggable="false"
                 class="squircle size-full object-cover transition-transform duration-500 group-hover:-rotate-1"
               />
-              <GreasePencil v-if="art.picked" :delay="index * 0.05" />
             </div>
             <p class="slug mt-2 flex justify-between gap-3">
               <span class="text-rose-ink">{{ index + 1 }}A</span>
@@ -39,6 +39,7 @@
         </li>
       </motion.ul>
     </div>
+    <ArtLightbox ref="lightbox" :pieces="artworks" :thumb="thumb" />
   </section>
 </template>
 
@@ -66,10 +67,14 @@ const endDrag = () => {
   }, 50);
 };
 
-const blockClickAfterDrag = (event: MouseEvent) => {
-  if (dragged.value) {
-    event.preventDefault();
-    event.stopPropagation();
-  }
+const lightbox = useTemplateRef("lightbox");
+const thumb = (piece: { stem: string }) => document.querySelector<HTMLImageElement>(`[data-thumb="${piece.stem}"]`);
+
+// Without JavaScript, or in a new tab, the drawings are plain links to the Art page.
+const openArt = (event: MouseEvent, index: number) => {
+  if (!dragged.value && (event.metaKey || event.ctrlKey || event.shiftKey)) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (!dragged.value) lightbox.value?.open(index);
 };
 </script>

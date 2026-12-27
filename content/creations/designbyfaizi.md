@@ -3,7 +3,10 @@ title: Design By Faizi
 type: Website
 description: The portfolio you are on, designed as a two-ink print job. Rose is the design plate, black is the code plate.
 image: /img/designbyfaizi-logo.svg
-cover: /uploads/projects/designbyfaizi.jpg
+cover: /uploads/projects/designbyfaizi-showcase.jpg
+emblem:
+  logo: /img/designbyfaizi-logo.svg
+  style: print
 url: https://designbyfaizi.com
 github_url: https://github.com/designbyfaizi/designbyfaizi
 role: Design and development

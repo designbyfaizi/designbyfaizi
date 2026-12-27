@@ -4,15 +4,16 @@
   <div ref="frame" class="relative" @pointerenter="hover.set(1)" @pointerleave="hover.set(0)">
     <motion.div aria-hidden="true" class="squircle absolute inset-0 bg-primary" :style="{ x: offset, y: offset }" />
     <div class="squircle relative overflow-hidden border border-foreground bg-card">
-      <NuxtImg
-        v-if="work.cover"
-        format="webp"
-        :src="work.cover"
-        :alt="alt"
-        :width="width"
-        :loading="eager ? 'eager' : 'lazy'"
-        class="block h-auto w-full [aspect-ratio:auto_8/5]"
-      />
+      <motion.div v-if="work.cover" :style="{ scale: zoom }">
+        <NuxtImg
+          format="webp"
+          :src="work.cover"
+          :alt="alt"
+          :width="width"
+          :loading="eager ? 'eager' : 'lazy'"
+          class="block h-auto w-full [aspect-ratio:auto_8/5]"
+        />
+      </motion.div>
       <div v-else class="flex aspect-8/5 items-center justify-center bg-foreground p-[12%]">
         <img :src="work.image" :alt="alt" class="size-full object-contain" />
       </div>
@@ -38,6 +39,10 @@ const reduced = usePreferredReducedMotion();
 const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "center center"] });
 const hover = useMotionValue(0);
 const closed = useSpring(hover, snappy);
+// The picture settles to its true size as the plates close up, and leans in a little on hover.
+const zoom = useTransform([scrollYProgress, closed], ([scrolled, near]: number[]) =>
+  reduced.value === "reduce" ? 1 : 1.07 - 0.07 * scrolled! + 0.025 * near!,
+);
 const offset = useTransform([scrollYProgress, closed], ([scrolled, shut]: number[]) => {
   const rest = reduced.value === "reduce" ? SET : LOOSE + (SET - LOOSE) * scrolled!;
   return rest * (1 - shut!);

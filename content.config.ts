@@ -14,6 +14,14 @@ const work = z.object({
   role: z.string().optional(),
   tags: z.array(z.string()),
   date,
+  emblem: z
+    .object({
+      logo: z.string(),
+      style: z.enum(["neon", "picture", "print"]),
+      picture: z.string().optional(),
+      color: z.string().optional(),
+    })
+    .optional(),
   highlights: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
   gallery: z.array(z.object({ image: z.string(), caption: z.string() })).optional(),
 });
@@ -128,7 +136,6 @@ export default defineContentConfig({
         description: z.string(),
         image: z.string(),
         link: z.string().url().optional(),
-        picked: z.boolean().default(false),
         order: z.number(),
       }),
     }),

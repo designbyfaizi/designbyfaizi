@@ -3,7 +3,11 @@ title: Bullet Flughafentransfer
 type: Web App
 description: The booking platform of an airport transfer company in Darmstadt. Customers enter their route, see a fixed price straight away and book it in German or English.
 image: /uploads/bullet-icon.png
-cover: /uploads/projects/bullet-flughafentransfer.jpg
+cover: /uploads/projects/bullet-showcase.jpg
+emblem:
+  logo: /brands/bullet-emblem.svg
+  style: neon
+  color: "#ff2f5f"
 url: https://bullet-flughafentransfer.de
 client: Bullet Flughafentransfer, Darmstadt
 role: Full-stack development
@@ -29,6 +33,8 @@ highlights:
   - title: A page for every city
     text: Each city served has its own page, so people searching for a transfer from their town can find it.
 gallery:
+  - image: /uploads/projects/bullet-flughafentransfer.jpg
+    caption: The home page in German
   - image: /uploads/projects/bullet-english.jpg
     caption: The booking form in English
   - image: /uploads/projects/bullet-prices.jpg

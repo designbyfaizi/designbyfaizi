@@ -3,7 +3,12 @@ title: k2wall
 type: Web App
 description: A wallpaper studio that runs entirely in the browser. Start from a ready-made design, make it yours and export it for all your screens.
 image: /img/k2wall-logo.svg
-cover: /uploads/projects/k2wall-cover.jpg
+cover: /uploads/projects/k2wall-showcase.jpg
+emblem:
+  logo: /brands/k2wall-mark.svg
+  style: picture
+  picture: /uploads/projects/k2wall-fill.jpg
+  color: "#ff8a3c"
 url: https://k2wall.nix.designbyfaizi.com
 role: Design and development
 tags:

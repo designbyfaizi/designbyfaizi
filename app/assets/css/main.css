@@ -209,6 +209,10 @@
     background: var(--primary);
     color: var(--primary-foreground);
   }
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;

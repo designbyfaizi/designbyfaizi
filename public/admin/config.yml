@@ -70,6 +70,24 @@ collections:
       - { name: role, label: My part, widget: string, required: false, hint: For example Design and development. }
       - { name: tags, label: Tags, widget: list, hint: Separate tags with commas. }
       - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, hint: Newest projects come first. }
+      - name: emblem
+        label: Logo sign
+        widget: object
+        required: false
+        collapsed: true
+        hint: The big logo behind the headline on the project's page.
+        fields:
+          - { name: logo, label: Logo, widget: image, hint: An SVG on a clear background. Only its shape is used. }
+          - name: style
+            label: Style
+            widget: select
+            default: neon
+            options:
+              - { label: Neon sign, value: neon }
+              - { label: Cut out of a picture, value: picture }
+              - { label: Two print plates, value: print }
+          - { name: picture, label: Picture inside the logo, widget: image, required: false, hint: Only for the picture style. }
+          - { name: color, label: Colour, widget: color, required: false, hint: Leave empty for rose. }
       - name: highlights
         label: Highlights
         label_singular: Highlight
@@ -115,6 +133,24 @@ collections:
       - { name: role, label: My part, widget: string, required: false, hint: For example Design and development. }
       - { name: tags, label: Tags, widget: list, hint: Separate tags with commas. }
       - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, hint: Newest creations come first. }
+      - name: emblem
+        label: Logo sign
+        widget: object
+        required: false
+        collapsed: true
+        hint: The big logo behind the headline on the project's page.
+        fields:
+          - { name: logo, label: Logo, widget: image, hint: An SVG on a clear background. Only its shape is used. }
+          - name: style
+            label: Style
+            widget: select
+            default: neon
+            options:
+              - { label: Neon sign, value: neon }
+              - { label: Cut out of a picture, value: picture }
+              - { label: Two print plates, value: print }
+          - { name: picture, label: Picture inside the logo, widget: image, required: false, hint: Only for the picture style. }
+          - { name: color, label: Colour, widget: color, required: false, hint: Leave empty for rose. }
       - name: highlights
         label: Highlights
         label_singular: Highlight
@@ -197,7 +233,6 @@ collections:
       - { name: description, label: Description, widget: text }
       - { name: image, label: Picture, widget: image }
       - { name: link, label: Instagram post, widget: string, required: false, pattern: ["^https://(www\\.)?instagram\\.com/", "Paste a link from instagram.com"], hint: Adds a View on Instagram link that opens this post. }
-      - { name: picked, label: Circle it in rose pencil, widget: boolean, default: false }
       - { name: order, label: Position, widget: number, value_type: int, default: 1, hint: Lower numbers show first. }
 
   - name: pages
