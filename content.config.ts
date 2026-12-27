@@ -5,6 +5,19 @@ const pageIntro = z.object({ heading: z.string(), intro: z.string() });
 
 const date = z.coerce.date();
 
+const work = z.object({
+  title: z.string(),
+  type: z.string(),
+  description: z.string(),
+  image: z.string(),
+  cover: z.string().optional(),
+  role: z.string().optional(),
+  tags: z.array(z.string()),
+  date,
+  highlights: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
+  gallery: z.array(z.object({ image: z.string(), caption: z.string() })).optional(),
+});
+
 export default defineContentConfig({
   collections: {
     site: defineCollection({
@@ -67,7 +80,7 @@ export default defineContentConfig({
           text: z.string(),
           button_text: z.string(),
         }),
-        projects: pageIntro,
+        projects: pageIntro.extend({ client_heading: z.string(), client_intro: z.string() }),
         creations: pageIntro,
         skills: pageIntro,
         blog: pageIntro,
@@ -85,34 +98,17 @@ export default defineContentConfig({
         order: z.number(),
       }),
     }),
+    // Client work and my own things share one set of pages, /projects/<file name>,
+    // so a file name can only be used once across the two folders.
     project: defineCollection({
-      type: "data",
-      source: "projects/*.yml",
-      schema: z.object({
-        title: z.string(),
-        type: z.string(),
-        description: z.string(),
-        image: z.string(),
-        cover: z.string().optional(),
-        url: z.string().url(),
-        tags: z.array(z.string()),
-        date,
-      }),
+      type: "page",
+      source: { include: "projects/*.md", prefix: "/projects" },
+      schema: work.extend({ url: z.string().url(), client: z.string().optional() }),
     }),
     creation: defineCollection({
-      type: "data",
-      source: "creations/*.yml",
-      schema: z.object({
-        title: z.string(),
-        type: z.string(),
-        description: z.string(),
-        image: z.string(),
-        cover: z.string().optional(),
-        url: z.string().url().optional(),
-        github_url: z.string().url().optional(),
-        tags: z.array(z.string()),
-        date,
-      }),
+      type: "page",
+      source: { include: "creations/*.md", prefix: "/projects" },
+      schema: work.extend({ url: z.string().url().optional(), github_url: z.string().url().optional() }),
     }),
     skill: defineCollection({
       type: "data",

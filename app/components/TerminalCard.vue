@@ -53,11 +53,11 @@
 </template>
 
 <script setup lang="ts">
-import type { ProjectCollectionItem, SkillCollectionItem } from "@nuxt/content";
+import type { SkillCollectionItem } from "@nuxt/content";
 
 const props = defineProps<{
   categories: SkillCollectionItem[];
-  projects: ProjectCollectionItem[];
+  projects: WorkItem[];
 }>();
 
 const site = useSite();

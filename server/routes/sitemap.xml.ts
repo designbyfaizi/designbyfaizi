@@ -7,6 +7,11 @@ export default defineEventHandler(async (event) => {
     .all();
   const skills = await queryCollection(event, "skill").select("stem").all();
 
+  const work = [
+    ...(await queryCollection(event, "project").select("path").all()),
+    ...(await queryCollection(event, "creation").select("path").all()),
+  ];
+
   const paths = [
     "/",
     "/projects",
@@ -14,6 +19,7 @@ export default defineEventHandler(async (event) => {
     "/blog",
     "/art",
     "/contact",
+    ...work.map((item) => item.path),
     ...skills.map((skill) => `/skills/${skill.stem.split("/").pop()}`),
   ];
   // Posts carry the date they last changed, so crawlers know when to look again.

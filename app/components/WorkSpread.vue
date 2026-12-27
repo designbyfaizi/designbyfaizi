@@ -1,41 +1,41 @@
 <template>
-  <article class="grid items-center gap-6 md:grid-cols-12 md:gap-8">
-    <a
-      :href="project.url"
-      target="_blank"
-      rel="noopener noreferrer"
-      :class="['group relative block md:col-span-7', flipped && 'md:order-2 md:col-start-6']"
-      :aria-label="`Visit ${project.title}`"
-    >
-      <div class="absolute inset-0 translate-x-2 translate-y-2 bg-primary transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0 md:translate-x-3 md:translate-y-3" />
-      <!-- The screenshot sets its own height, so it is shown whole, from the top of the site. -->
-      <div class="relative overflow-hidden border border-foreground">
-        <NuxtImg
-          v-if="project.cover"
-          format="webp"
-          :src="project.cover"
-          :alt="`${project.title} website`"
-          width="1100"
-          loading="lazy"
-          class="block h-auto w-full transition-transform duration-700 [aspect-ratio:auto_8/5] group-hover:scale-105"
-        />
-      </div>
-    </a>
+  <article>
+    <div v-reveal class="slug flex items-baseline gap-3">
+      <span class="text-rose-ink">No. {{ String(index + 1).padStart(2, "0") }}</span>
+      <span class="h-px flex-1 bg-foreground/25" />
+      <span>{{ project.type }}</span>
+      <span class="text-muted-foreground">{{ new Date(project.date).getUTCFullYear() }}</span>
+    </div>
+    <div class="mt-5 grid items-center gap-8 md:mt-7 md:grid-cols-12">
+      <!-- The title below links to the same page, so screen readers and the keyboard skip this one. -->
+      <NuxtLink
+        :to="project.path"
+        tabindex="-1"
+        aria-hidden="true"
+        :class="['block md:col-span-7', flipped && 'md:order-2 md:col-start-6']"
+      >
+        <WorkFrame :work="project" alt="" />
+      </NuxtLink>
 
-    <div :class="['md:col-span-5', flipped && 'md:order-1 md:col-span-5 md:row-start-1']">
-      <p v-reveal class="slug text-rose-ink">{{ String(index + 1).padStart(2, "0") }} / {{ project.type }}</p>
-      <h2 v-reveal class="display mt-4 text-[9.5vw] [overflow-wrap:anywhere] md:text-[4.1vw]">{{ project.title }}</h2>
-      <p v-reveal class="mt-5 font-serif text-xl leading-snug text-pretty md:text-2xl">{{ project.description }}</p>
-      <TagList v-reveal :tags="project.tags" class="mt-6" />
-      <OutLink v-reveal :to="project.url" class="mt-6">{{ project.url.split("https://")[1] }}</OutLink>
+      <div :class="['md:col-span-5', flipped ? 'md:order-1 md:row-start-1 md:pr-4' : 'md:pl-4']">
+        <h3 v-reveal class="display text-[11vw] [overflow-wrap:anywhere] md:text-[4.1vw]">
+          <NuxtLink :to="project.path" class="transition-colors hover:text-rose-ink">{{ project.title }}</NuxtLink>
+        </h3>
+        <p v-reveal class="mt-5 font-serif text-xl leading-snug text-pretty md:text-2xl">{{ project.description }}</p>
+        <TagList v-reveal :tags="project.tags" class="mt-6" />
+        <div v-reveal class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Button :as="NuxtLink" :to="project.path" :aria-label="`View project: ${project.title}`">View project</Button>
+          <OutLink v-if="project.url" :to="project.url">{{ bareUrl(project.url) }}</OutLink>
+          <OutLink v-if="project.github_url" :to="project.github_url">Source on GitHub</OutLink>
+        </div>
+      </div>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-import type { ProjectCollectionItem } from "@nuxt/content";
+const props = defineProps<{ project: WorkItem; index: number }>();
 
-const props = defineProps<{ project: ProjectCollectionItem; index: number }>();
-
+const NuxtLink = resolveComponent("NuxtLink");
 const flipped = computed(() => props.index % 2 === 1);
 </script>

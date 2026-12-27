@@ -1,6 +1,6 @@
 <template>
   <section class="sheet py-16 md:py-28">
-    <SheetLabel number="07" :title="site.sections.clients" />
+    <SheetLabel :number="number" :title="site.sections.clients" />
     <ul class="mt-10 grid grid-cols-2 border-t border-l md:mt-16 md:grid-cols-4">
       <li v-for="client in clients" :key="client.stem" v-reveal class="border-r border-b">
         <component
@@ -36,7 +36,7 @@
 <script setup lang="ts">
 import type { ClientCollectionItem } from "@nuxt/content";
 
-defineProps<{ clients: ClientCollectionItem[] }>();
+withDefaults(defineProps<{ clients: ClientCollectionItem[]; number?: string }>(), { number: "07" });
 
 const site = useSite();
 </script>

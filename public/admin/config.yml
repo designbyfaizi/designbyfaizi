@@ -52,43 +52,90 @@ collections:
     label_singular: Project
     icon: work
     folder: content/projects
-    extension: yml
-    format: yaml
+    extension: md
+    format: frontmatter
     create: true
     slug: "{{slug}}"
+    preview_path: projects/{{slug}}
     summary: "{{title}}"
     identifier_field: title
     fields:
       - { name: title, label: Name, widget: string }
       - { name: type, label: Type, widget: string, hint: For example Website or Web App. }
-      - { name: description, label: Description, widget: text }
+      - { name: description, label: Short summary, widget: text, hint: "One or two sentences, shown on the card and in search results." }
       - { name: image, label: Logo, widget: image }
-      - { name: cover, label: Big picture, widget: image, required: false, hint: A wide screenshot of the project. }
+      - { name: cover, label: Big picture, widget: image, required: false, hint: A wide picture, 2880 by 1800 works best. Without one the logo is shown. }
       - { name: url, label: Link, widget: string, pattern: ["^https?://", "Start with https://"] }
+      - { name: client, label: Client, widget: string, required: false }
+      - { name: role, label: My part, widget: string, required: false, hint: For example Design and development. }
       - { name: tags, label: Tags, widget: list, hint: Separate tags with commas. }
       - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, hint: Newest projects come first. }
+      - name: highlights
+        label: Highlights
+        label_singular: Highlight
+        widget: list
+        required: false
+        hint: Short points shown in a grid on the project's page.
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: text, label: Text, widget: text }
+      - name: gallery
+        label: Gallery
+        label_singular: Picture
+        widget: list
+        required: false
+        hint: Wide screenshots, 1440 by 900 or larger. The first one is shown big.
+        summary: "{{caption}}"
+        fields:
+          - { name: image, label: Picture, widget: image }
+          - { name: caption, label: Caption, widget: string }
+      - { name: body, label: The full story, widget: markdown, required: false }
 
   - name: creations
     label: Creations
     label_singular: Creation
     icon: auto_awesome
     folder: content/creations
-    extension: yml
-    format: yaml
+    extension: md
+    format: frontmatter
     create: true
     slug: "{{slug}}"
+    preview_path: projects/{{slug}}
     summary: "{{title}}"
     identifier_field: title
     fields:
       - { name: title, label: Name, widget: string }
       - { name: type, label: Type, widget: string, hint: For example Website or App. }
-      - { name: description, label: Description, widget: text }
+      - { name: description, label: Short summary, widget: text, hint: "One or two sentences, shown on the card and in search results." }
       - { name: image, label: Logo, widget: image }
-      - { name: cover, label: Big picture, widget: image, required: false, hint: A wide screenshot. It needs a link too; otherwise the logo is shown. }
+      - { name: cover, label: Big picture, widget: image, required: false, hint: A wide picture, 2880 by 1800 works best. Without one the logo is shown. }
       - { name: url, label: Link, widget: string, required: false, pattern: ["^https?://", "Start with https://"] }
-      - { name: github_url, label: GitHub link, widget: string, required: false, pattern: ["^https?://", "Start with https://"] }
+      - { name: github_url, label: GitHub link, widget: string, required: false, hint: Only for public repositories., pattern: ["^https?://", "Start with https://"] }
+      - { name: role, label: My part, widget: string, required: false, hint: For example Design and development. }
       - { name: tags, label: Tags, widget: list, hint: Separate tags with commas. }
       - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, hint: Newest creations come first. }
+      - name: highlights
+        label: Highlights
+        label_singular: Highlight
+        widget: list
+        required: false
+        hint: Short points shown in a grid on the project's page.
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: text, label: Text, widget: text }
+      - name: gallery
+        label: Gallery
+        label_singular: Picture
+        widget: list
+        required: false
+        hint: Wide screenshots, 1440 by 900 or larger. The first one is shown big.
+        summary: "{{caption}}"
+        fields:
+          - { name: image, label: Picture, widget: image }
+          - { name: caption, label: Caption, widget: string }
+      - { name: body, label: The full story, widget: markdown, required: false }
 
   - name: clients
     label: Clients
@@ -247,10 +294,17 @@ collections:
           - name: projects
             label: Work page
             widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: client_heading, label: Client work heading, widget: string }
+              - { name: client_intro, label: Client work intro, widget: text }
+          - name: creations
+            label: Work page, creations
+            widget: object
             fields: &intro
               - { name: heading, label: Heading, widget: string }
               - { name: intro, label: Intro, widget: text }
-          - { name: creations, label: "Work page, creations", widget: object, fields: *intro }
           - { name: skills, label: Skills page, widget: object, fields: *intro }
           - { name: blog, label: Journal page, widget: object, fields: *intro }
           - { name: art, label: Art page, widget: object, fields: *intro }

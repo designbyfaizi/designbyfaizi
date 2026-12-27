@@ -10,7 +10,7 @@
       <div class="mt-10 flex flex-col gap-20 md:mt-16 md:gap-32">
         <LazyWorkSpread
           v-for="(project, index) in projects"
-          :key="project.stem"
+          :key="project.path"
           :project="project"
           :index="index"
           :hydrate-on-visible="ahead"

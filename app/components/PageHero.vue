@@ -6,6 +6,9 @@
       <OverprintText :text="title" class="display text-[23vw] md:text-[17vw]" :plate="plate" />
     </h1>
     <div class="mt-6 grid gap-6 md:mt-10 md:grid-cols-12">
+      <div v-if="$slots.aside" class="order-last self-end md:order-none md:col-span-6">
+        <slot name="aside" />
+      </div>
       <div class="md:col-span-5 md:col-start-8">
         <slot />
       </div>

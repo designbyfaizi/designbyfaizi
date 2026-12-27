@@ -1,0 +1,45 @@
+<template>
+  <!-- The picture is the black plate and the rose one sits behind it. They start further out of
+       register and close up as the sheet scrolls in; on hover they line up exactly. -->
+  <div ref="frame" class="relative" @pointerenter="hover.set(1)" @pointerleave="hover.set(0)">
+    <motion.div aria-hidden="true" class="absolute inset-0 bg-primary" :style="{ x: offset, y: offset }" />
+    <div class="relative overflow-hidden border border-foreground bg-card">
+      <NuxtImg
+        v-if="work.cover"
+        format="webp"
+        :src="work.cover"
+        :alt="alt"
+        :width="width"
+        :loading="eager ? 'eager' : 'lazy'"
+        class="block h-auto w-full [aspect-ratio:auto_8/5]"
+      />
+      <div v-else class="flex aspect-8/5 items-center justify-center bg-foreground p-[12%]">
+        <img :src="work.image" :alt="alt" class="size-full object-contain" />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion-v";
+import { usePreferredReducedMotion } from "@vueuse/core";
+import { snappy } from "@/lib/motion";
+
+withDefaults(
+  defineProps<{ work: Pick<WorkItem, "cover" | "image">; alt: string; width?: number; eager?: boolean }>(),
+  { width: 1100 },
+);
+
+const LOOSE = 20;
+const SET = 10;
+
+const frame = useTemplateRef<HTMLElement>("frame");
+const reduced = usePreferredReducedMotion();
+const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "center center"] });
+const hover = useMotionValue(0);
+const closed = useSpring(hover, snappy);
+const offset = useTransform([scrollYProgress, closed], ([scrolled, shut]: number[]) => {
+  const rest = reduced.value === "reduce" ? SET : LOOSE + (SET - LOOSE) * scrolled!;
+  return rest * (1 - shut!);
+});
+</script>

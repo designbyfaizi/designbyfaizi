@@ -76,6 +76,8 @@ closing:
 projects:
   heading: Work
   intro: Client work I designed or built, from a booking platform to a studio website, and things I make for myself.
+  client_heading: Client work
+  client_intro: Websites and apps for other people. Yours could be next.
 creations:
   heading: Creations
   intro: Things I build for myself, outside client work.

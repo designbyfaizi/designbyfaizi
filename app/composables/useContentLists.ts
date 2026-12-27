@@ -1,12 +1,33 @@
+import type { CreationCollectionItem } from "@nuxt/content";
+
+// What a card needs. The rest of a project (its story, highlights and gallery) only
+// loads on its own page.
+export type WorkItem = Pick<
+  CreationCollectionItem,
+  "path" | "title" | "type" | "description" | "image" | "cover" | "url" | "github_url" | "tags" | "date"
+>;
+
 export const useProjects = () =>
-  useAsyncData("projects", () => queryCollection("project").order("date", "DESC").all(), {
-    getCachedData: fromPayload,
-  });
+  useAsyncData(
+    "projects",
+    () =>
+      queryCollection("project")
+        .select("path", "title", "type", "description", "image", "cover", "url", "tags", "date")
+        .order("date", "DESC")
+        .all(),
+    { getCachedData: fromPayload },
+  );
 
 export const useCreations = () =>
-  useAsyncData("creations", () => queryCollection("creation").order("date", "DESC").all(), {
-    getCachedData: fromPayload,
-  });
+  useAsyncData(
+    "creations",
+    () =>
+      queryCollection("creation")
+        .select("path", "title", "type", "description", "image", "cover", "url", "github_url", "tags", "date")
+        .order("date", "DESC")
+        .all(),
+    { getCachedData: fromPayload },
+  );
 
 export const useClients = () =>
   useAsyncData("clients", () => queryCollection("client").order("order", "ASC").all(), {
