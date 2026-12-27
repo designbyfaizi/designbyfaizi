@@ -22,7 +22,7 @@
             :exit="{ opacity: 0 }"
           >
             <motion.p
-              class="display squircle-sm border-4 border-primary p-3 text-6xl text-rose-ink md:text-8xl"
+              class="display squircle-sm border-4 border-primary [--line:4px] p-3 text-6xl text-rose-ink md:text-8xl"
               :initial="{ scale: 2.4, rotate: 10, opacity: 0 }"
               :animate="{ scale: 1, rotate: -5, opacity: 1 }"
               :transition="{ type: 'spring', stiffness: 400, damping: 16 }"

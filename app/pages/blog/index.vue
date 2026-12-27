@@ -32,7 +32,7 @@
           :exit="{ opacity: 0 }"
         >
           <NuxtLink :to="lead.path" class="group grid gap-6 md:grid-cols-12 md:gap-8">
-            <div class="squircle self-start overflow-hidden border border-foreground [container-type:inline-size] md:col-span-7">
+            <div class="squircle self-start overflow-hidden border border-foreground dark:framed [container-type:inline-size] md:col-span-7">
               <BlogCover :src="lead.featured_image" :title="lead.title" class="transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div class="flex flex-col md:col-span-5">
@@ -56,7 +56,7 @@
             :exit="{ opacity: 0 }"
           >
             <NuxtLink :to="post.path" class="group block">
-              <div class="squircle overflow-hidden border border-foreground [container-type:inline-size]">
+              <div class="squircle overflow-hidden border border-foreground dark:framed [container-type:inline-size]">
                 <BlogCover :src="post.featured_image" :title="post.title" class="transition-transform duration-700 group-hover:scale-105" />
               </div>
               <p class="slug mt-4 text-rose-ink">{{ shortDate(post.created_at) }} / {{ post.minutes }} min read</p>

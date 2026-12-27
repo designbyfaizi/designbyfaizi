@@ -27,7 +27,7 @@
       <div class="sheet">
         <motion.div
           data-enter
-          class="squircle overflow-hidden border border-foreground [container-type:inline-size]"
+          class="squircle overflow-hidden border border-foreground dark:framed [container-type:inline-size]"
           :initial="{ opacity: 0, y: 30 }"
           :animate="{ opacity: 1, y: 0 }"
           :transition="{ ...gentle, delay: 0.3 }"

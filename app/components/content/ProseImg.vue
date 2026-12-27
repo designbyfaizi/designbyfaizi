@@ -12,7 +12,7 @@
       :sizes="`${width}px`"
       loading="lazy"
       decoding="async"
-      class="!my-0 squircle block h-auto max-w-full border-2 border-foreground"
+      class="!my-0 squircle block h-auto max-w-full border-2 border-foreground dark:framed [--line:2px]"
       :style="{ width: `${width}px` }"
     />
     <span class="slug mt-2 block max-w-[min(100%,var(--w))] text-center text-muted-foreground" :style="{ '--w': `${width}px` }">
@@ -30,7 +30,7 @@
     sizes="sm:100vw md:800px"
     loading="lazy"
     decoding="async"
-    class="squircle h-auto w-full"
+    class="squircle block h-auto w-full border border-foreground dark:framed"
   />
 </template>
 

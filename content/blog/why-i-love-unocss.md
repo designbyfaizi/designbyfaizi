@@ -41,7 +41,7 @@ Windi CSS and Tailwind's later JIT engine improved this by scanning your files b
 
 ### The solution: on demand, and nothing else
 
-![Two approaches side by side. Generate and purge produces every possible utility and deletes unused ones in production. On demand reads your source and generates only the classes it finds](/uploads/blog/unocss-on-demand.webp){width="1600" height="2042"}
+![Two approaches side by side. Generate and purge produces every possible utility and deletes unused ones in production. On demand reads your source and generates only the classes it finds](/uploads/blog/unocss-on-demand-sheet.webp){width="1590" height="2032"}
 
 UnoCSS flips the order. It doesn't generate anything until it sees a class name in your code, in development and production alike. A few design decisions make that fast:
 
@@ -54,7 +54,7 @@ UnoCSS flips the order. It doesn't generate anything until it sees a class name 
 
 Anthony benchmarked generating 1,656 utilities, averaged over 50 runs:
 
-![Bar chart of time to generate 1,656 utilities in October 2021: UnoCSS 4.97 milliseconds, Windi CSS 971.66 milliseconds, Tailwind CSS 3.0 alpha 1249.79 milliseconds](/uploads/blog/unocss-benchmark.webp){width="1600" height="1352"}
+![Bar chart of time to generate 1,656 utilities in October 2021: UnoCSS 4.97 milliseconds, Windi CSS 971.66 milliseconds, Tailwind CSS 3.0 alpha 1249.79 milliseconds](/uploads/blog/unocss-benchmark-sheet.webp){width="1590" height="1342"}
 
 | Engine | Version | Time | Relative |
 | --- | --- | --- | --- |

@@ -271,7 +271,7 @@ defineExpose({ open, warm });
   height: auto;
   max-height: max(94vw, var(--frame) * 0.6);
   border-radius: var(--inner) var(--inner) 0 0;
-  corner-shape: squircle;
+  corner-shape: var(--bend);
   background: center / contain no-repeat;
   transition: filter 0.2s;
   will-change: transform, clip-path;

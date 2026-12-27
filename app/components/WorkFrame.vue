@@ -3,7 +3,7 @@
        register and close up as the sheet scrolls in; on hover they line up exactly. -->
   <div ref="frame" class="relative" @pointerenter="hover.set(1)" @pointerleave="hover.set(0)">
     <motion.div aria-hidden="true" class="squircle absolute inset-0 bg-primary" :style="{ x: offset, y: offset }" />
-    <div class="squircle relative overflow-hidden border border-foreground bg-card">
+    <div class="squircle relative overflow-hidden border framed bg-card">
       <motion.div v-if="work.cover" :style="{ scale: zoom }">
         <NuxtImg
           format="webp"

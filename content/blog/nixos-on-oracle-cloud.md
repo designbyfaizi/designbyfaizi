@@ -26,11 +26,11 @@ So I got a free ARM instance on [Oracle Cloud Infrastructure (OCI)](https://www.
 
 I'll include the mistakes too. There were plenty.
 
-![A "Chat, am I cooked?" meme: a livestream of the NixOS install stuck after "machine will boot into nixos in 6s", stamped Instance unresponsive, while the stream chat says he's cooked and skill issue, until a moderator points out that disko never ran and a force reboot fixes it](/uploads/blog/nixos-cooked.webp "Me after kexec left Ubuntu with no disk and no network"){width="560" height="463"}
+![A "Chat, am I cooked?" meme: a livestream of the NixOS install stuck after "machine will boot into nixos in 6s", stamped Instance unresponsive, while the stream chat says he's cooked and skill issue, until a moderator points out that disko never ran and a force reboot fixes it](/uploads/blog/nixos-cooked-sheet.webp "Me after kexec left Ubuntu with no disk and no network"){width="560" height="462"}
 
 You can check my config repo [here](https://github.com/designbyfaizi/nixos-config){target="_blank"}. Here is the setup we are heading to. Keep this picture in mind.
 
-![Diagram of the finished setup: three lanes lead into the server through two firewalls, Oracle's security list and the NixOS firewall, which only open ports 22, 80 and 443. My laptop reaches sshd over SSH with just deploy, GitHub reaches mysite-deploy over SSH on every push, and visitors reach Caddy over HTTPS. Below, the three GitHub repos: the public nixos-config holds the base system and is imported by the private nixos-infra, which I deploy from, and the private app repo runs the GitHub Action](/uploads/blog/nixos-overview.webp){width="1600" height="2124"}
+![Diagram of the finished setup: three lanes lead into the server through two firewalls, Oracle's security list and the NixOS firewall, which only open ports 22, 80 and 443. My laptop reaches sshd over SSH with just deploy, GitHub reaches mysite-deploy over SSH on every push, and visitors reach Caddy over HTTPS. Below, the three GitHub repos: the public nixos-config holds the base system and is imported by the private nixos-infra, which I deploy from, and the private app repo runs the GitHub Action](/uploads/blog/nixos-overview-sheet.webp){width="1590" height="2112"}
 
 ## The machine
 
@@ -173,7 +173,7 @@ nixos-config/
 
 > **Bug:** my first version said `nixosConfiguration` (no **s**). Flake outputs have no schema, so nothing complains until a tool goes looking for `nixosConfigurations.khakcsar` and can't find it. Beware of the typos.
 
-![An "Only 1% of devs can spot the difference" meme: two flake.nix snippets side by side, one with nixosConfiguration and one with nixosConfigurations, the missing s circled in red. Nix raises no error at first, then nixos-anywhere fails because the flake does not provide nixosConfigurations.khakcsar. The punchline: it's literally one letter](/uploads/blog/nixos-typo.webp "Roses are red. I hate typos. Poetry's hard. NixOS"){width="560" height="488"}
+![An "Only 1% of devs can spot the difference" meme: two flake.nix snippets side by side, one with nixosConfiguration and one with nixosConfigurations, the missing s circled in red. Nix raises no error at first, then nixos-anywhere fails because the flake does not provide nixosConfigurations.khakcsar. The punchline: it's literally one letter](/uploads/blog/nixos-typo-sheet.webp "Roses are red. I hate typos. Poetry's hard. NixOS"){width="560" height="486"}
 
 ### disko.nix
 
@@ -322,7 +322,7 @@ nix run github:nix-community/nixos-anywhere -- \
 
 nixos-anywhere SSH's into Ubuntu and uses `kexec` to swap the running kernel for a NixOS installer **in RAM**. It then partitions the disk with disko, builds the system, installs it, and reboots. With `--build-on remote`, the ARM server builds its own system so my x86 laptop never has to emulate ARM. Amazing right?
 
-![The six steps of nixos-anywhere, from SSH into Ubuntu through kexec, hardware scan, disko partitioning, building on the server, and rebooting into NixOS, with the point of no return marked before disko](/uploads/blog/nixos-install.webp){width="1600" height="2284"}
+![The six steps of nixos-anywhere, from SSH into Ubuntu through kexec, hardware scan, disko partitioning, building on the server, and rebooting into NixOS, with the point of no return marked before disko](/uploads/blog/nixos-install-sheet.webp){width="1590" height="2274"}
 
 ### The --kexec flag: my first attempt hung
 
@@ -332,7 +332,7 @@ Without `--kexec,` nixos-anywhere used its default installer image (`nixos-insta
 ssh: connect to host <instance-ip> port 22: Connection timed out
 ```
 
-![A T-rex labelled Oracle Cloud looms with its teeth bared behind a wide-eyed dog labelled My instance, who stares into the camera in panic](/uploads/blog/nixos-trex.webp "I lowkey thought my instance was history"){width="560" height="490"}
+![A T-rex labelled Oracle Cloud looms with its teeth bared behind a wide-eyed dog labelled My instance, who stares into the camera in panic](/uploads/blog/nixos-trex-sheet.webp "I lowkey thought my instance was history"){width="560" height="490"}
 
 The serial console showed **Ubuntu** (its root partition `sda1`, its machine-id), spamming errors:
 
@@ -416,7 +416,7 @@ A rollback builds nothing: the previous generation is already on the server. `tr
 
 Fun fact: deploying an identical config **doesn't create a new generation**. The new system has the same store path as the newest generation, so Nix just reuses it.
 
-![How deploy, test and rollback move the current and boot generations, and which of them build anything](/uploads/blog/nixos-generations.webp){width="1600" height="1456"}
+![How deploy, test and rollback move the current and boot generations, and which of them build anything](/uploads/blog/nixos-generations-sheet.webp){width="1590" height="1444"}
 
 My safety nets:
 
@@ -488,7 +488,7 @@ Two firewalls guard every port: **OCI's Security List** and **`networking.firewa
 | `Connection refused` | Got through, but nothing is listening |
 | Certificate error | Reached Caddy, but no certificate yet: check `journalctl -u caddy` |
 
-![A request to port 443 passing the visitor, Oracle's Security List, the VM firewall and Caddy, with what each curl error means](/uploads/blog/nixos-firewalls.webp){width="1600" height="1558"}
+![A request to port 443 passing the visitor, Oracle's Security List, the VM firewall and Caddy, with what each curl error means](/uploads/blog/nixos-firewalls-sheet.webp){width="1590" height="1546"}
 
 I didn't own a domain for testing, so I used [sslip.io](https://sslip.io){target="_blank"}: `203-0-113-10.sslip.io` resolves to `203.0.113.10`, so you put your own IP in place of that one. **Let's Encrypt** issues real certificates for those names.
 
@@ -522,7 +522,7 @@ in
 
 `pkgs.writeTextDir` puts the page in `/nix/store/HASH-index.html/`. Change the HTML and you get a new store path; roll back and the old page comes back. **The website is part of the system generation.** Caddy gets a Let's Encrypt certificate, redirects HTTP to HTTPS and renews automatically, with zero TLS config.
 
-![The Caddy test page next to a terminal listing three system generations, and the config repo on the laptop](/uploads/blog/nixos-shot-generations-caddy.webp "NixOS serving a static page from my instance 🗿"){width="1802" height="1142"}
+![The Caddy test page next to a terminal listing three system generations, and the config repo on the laptop](/uploads/blog/nixos-shot-generations-caddy-sheet.webp "NixOS serving a static page from my instance 🗿"){width="1792" height="1132"}
 
 > **Bug:** my first `caddy.nix` started with `{ pkgs, ... };`. It needs a **colon**, because a module is a function. These typos will be the end of me.
 
@@ -561,7 +561,7 @@ The solution: **two flakes.**
 - **Private `nixos-infra`:** imports the public flake and adds my apps. The `justfile` lives here, and **this is the only repo I deploy from.**
 (Again, I'm no expert so I'm not aware of the standard way to create this config so if you know a better way to handle this usecase then let me know via email or my socials)
 
-![The public nixos-config flake exports the base module, the private nixos-infra flake imports it and adds the apps, and the server receives one system with the same derivation hash as before the split](/uploads/blog/nixos-flakes.webp){width="1600" height="1800"}
+![The public nixos-config flake exports the base module, the private nixos-infra flake imports it and adds the apps, and the server receives one system with the same derivation hash as before the split](/uploads/blog/nixos-flakes-sheet.webp){width="1590" height="1788"}
 
 ```nix
 # nixos-infra/flake.nix (private)
@@ -825,7 +825,7 @@ bun[9952]: Listening on http://127.0.0.1:3000
 
 GitHub gets an SSH key to my server, so that key can do exactly one thing.
 
-![Six steps from a git push or CMS save to a live release: the GitHub Action, the forced command, the single sudo rule, the build into its own release folder, and the symlink swap](/uploads/blog/nixos-deploy.webp){width="1600" height="2386"}
+![Six steps from a git push or CMS save to a live release: the GitHub Action, the forced command, the single sudo rule, the build into its own release folder, and the symlink swap](/uploads/blog/nixos-deploy-sheet.webp){width="1590" height="2376"}
 
 - `command="…"` in `authorized_keys`: **every** connection runs the trigger, whatever was asked. `ssh … 'cat /etc/passwd'` just deploys.
 - `restrict`: no terminal and no forwarding. If you test it interactively, you'll see `PTY allocation request failed`, which means it's working.
@@ -865,7 +865,7 @@ jobs:
 
 `concurrency` isn't optional here. `systemctl start` on a oneshot that's already running just joins it, so without it a push during a build would never get deployed.
 
-![The GitHub Actions log of the first automatic deploy: the Nuxt build completes in 52.8 seconds and the job succeeds in 1 minute 1 second](/uploads/blog/nixos-shot-github-deploy.webp){width="1315" height="1005"}
+![The GitHub Actions log of the first automatic deploy: the Nuxt build completes in 52.8 seconds and the job succeeds in 1 minute 1 second](/uploads/blog/nixos-shot-github-deploy-sheet.webp){width="1311" height="1005"}
 
 **The first automatic deploy took 1 minute 1 second.** The Nuxt build itself took 52.8 s on 2 OCPUs and peaked at 3.1 GB. On one of my old 4 GB Dokploy server, that same build got killed for running out of memory under Bun, and I had to build under Node with a 768 MB heap cap.
 

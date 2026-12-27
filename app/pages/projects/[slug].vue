@@ -85,7 +85,7 @@
                 :alt="picture.caption"
                 :width="index === 0 ? 1800 : 1100"
                 loading="lazy"
-                class="squircle block h-auto w-full border border-foreground [aspect-ratio:auto_8/5]"
+                class="squircle block h-auto w-full border framed [aspect-ratio:auto_8/5]"
               />
               <figcaption class="slug mt-3 flex gap-3">
                 <span class="text-rose-ink">{{ index + 1 }}A</span>{{ picture.caption }}

@@ -124,18 +124,66 @@
    `squircle-xs` for tags and small buttons. A squircle cuts less off a corner than a
    circle of the same radius, so these numbers look smaller than they read. */
 @utility squircle {
-  border-radius: var(--corner);
-  corner-shape: squircle;
+  --corner-cut: var(--corner);
+  border-radius: var(--corner-cut);
+  corner-shape: var(--bend);
 }
 
 @utility squircle-sm {
-  border-radius: var(--corner-sm);
-  corner-shape: squircle;
+  --corner-cut: var(--corner-sm);
+  border-radius: var(--corner-cut);
+  corner-shape: var(--bend);
 }
 
 @utility squircle-xs {
-  border-radius: var(--corner-xs);
-  corner-shape: squircle;
+  --corner-cut: var(--corner-xs);
+  border-radius: var(--corner-cut);
+  corner-shape: var(--bend);
+}
+
+/* `corner-shape` alone draws a border visibly thicker around the bend than along the sides, because
+   its inner edge is a second squircle and not a parallel line. `border-shape` takes both edges, so
+   the inner one gets the radius that keeps the line even: 1.84 times the border's width smaller.
+   Set `--line` on anything with a border thicker than 1px.
+   Plain 1x screens are left out: there `border-shape` blurs the sides, as it doesn't snap to whole
+   pixels, so `--bend` is a slightly gentler curve instead, which thickens less. */
+@media (min-resolution: 1.1dppx) {
+  .squircle,
+  .squircle-sm,
+  .squircle-xs,
+  .prose pre {
+    --corner-in: max(0px, var(--corner-cut) - var(--line, 1px) * 1.84);
+    border-shape:
+      shape(
+        from 0 min(var(--corner-cut), 50%),
+        curve to min(var(--corner-cut), 50%) 0 with 0 calc(var(--corner-cut) * 0.091) / calc(var(--corner-cut) * 0.091) 0,
+        hline to calc(100% - min(var(--corner-cut), 50%)),
+        curve to 100% min(var(--corner-cut), 50%) with calc(100% - var(--corner-cut) * 0.091) 0 / 100% calc(var(--corner-cut) * 0.091),
+        vline to calc(100% - min(var(--corner-cut), 50%)),
+        curve to calc(100% - min(var(--corner-cut), 50%)) 100% with 100% calc(100% - var(--corner-cut) * 0.091) / calc(100% - var(--corner-cut) * 0.091) 100%,
+        hline to min(var(--corner-cut), 50%),
+        curve to 0 calc(100% - min(var(--corner-cut), 50%)) with calc(var(--corner-cut) * 0.091) 100% / 0 calc(100% - var(--corner-cut) * 0.091),
+        close
+      )
+      shape(
+        from 0 min(var(--corner-in), 50%),
+        curve to min(var(--corner-in), 50%) 0 with 0 calc(var(--corner-in) * 0.091) / calc(var(--corner-in) * 0.091) 0,
+        hline to calc(100% - min(var(--corner-in), 50%)),
+        curve to 100% min(var(--corner-in), 50%) with calc(100% - var(--corner-in) * 0.091) 0 / 100% calc(var(--corner-in) * 0.091),
+        vline to calc(100% - min(var(--corner-in), 50%)),
+        curve to calc(100% - min(var(--corner-in), 50%)) 100% with 100% calc(100% - var(--corner-in) * 0.091) / calc(100% - var(--corner-in) * 0.091) 100%,
+        hline to min(var(--corner-in), 50%),
+        curve to 0 calc(100% - min(var(--corner-in), 50%)) with calc(var(--corner-in) * 0.091) 100% / 0 calc(100% - var(--corner-in) * 0.091),
+        close
+      );
+  }
+}
+
+/* A bordered picture. The line under the picture's edge fills the sliver that shows between the
+   border and the picture when the box lands between two pixels. */
+@utility framed {
+  border-color: var(--foreground);
+  box-shadow: inset 0 0 0 0.5px var(--foreground);
 }
 
 /* Two inks on paper. Rose is the design plate, black is the code plate. */
@@ -171,6 +219,13 @@
     --corner: 24px;
     --corner-sm: 14px;
     --corner-xs: 9px;
+    --bend: squircle;
+  }
+
+  @media (max-resolution: 1.09dppx) {
+    :root {
+      --bend: superellipse(1.5);
+    }
   }
 }
 

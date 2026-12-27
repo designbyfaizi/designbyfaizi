@@ -31,7 +31,7 @@ None of that was the plan on day one. It took four years and more rebuilds than 
 
 ## Four years of rebuilds
 
-![A timeline of the site from December 2022 to November 2026, showing five versions with their framework, typefaces, content source and the rose accent they all share](/uploads/blog/hello-world-timeline.webp){width="1600" height="2336"}
+![A timeline of the site from December 2022 to November 2026, showing five versions with their framework, typefaces, content source and the rose accent they all share](/uploads/blog/hello-world-timeline-sheet.webp){width="1590" height="2326"}
 
 ### December 2022: the first commit
 
@@ -144,7 +144,7 @@ const { data: post } = await useAsyncData(
 
 The `getCachedData: fromPayload` option is the small detail that matters most. Nuxt saves the query result inside each prerendered page, and this option tells it to use that saved copy. Without it, moving between pages in the browser would download the content database and query it on the client. With it, the browser never touches the database at all.
 
-![Two paths after clicking a post. Without fromPayload the browser downloads the content database and queries it. With it, the result saved at build time in the page payload is reused and nothing is queried](/uploads/blog/hello-world-payload.webp){width="1600" height="1586"}
+![Two paths after clicking a post. Without fromPayload the browser downloads the content database and queries it. With it, the result saved at build time in the page payload is reused and nothing is queried](/uploads/blog/hello-world-payload-sheet.webp){width="1590" height="1576"}
 
 ### 3. Prerendering everything
 
@@ -179,11 +179,11 @@ Each collection in the config mirrors a Zod schema from `content.config.ts`. Her
 
 The one rule I follow is that the two definitions must stay in sync: a field added to the Zod schema slso goes into `config.yml`, or the editor won't know it exists. Maybe in future I'll replace Sveltia with something that doesn't need a separate config and can use the same Zod schema as Nuxt Content but until then, I'll stick to Sveltia. I already adore its editor.
 
-![The blog fields side by side: title, description, featured_image, published and created_at appear in both the Zod schema and the Sveltia config. rawbody exists only in Zod and body only in Sveltia](/uploads/blog/hello-world-schema.webp){width="1600" height="1746"}
+![The blog fields side by side: title, description, featured_image, published and created_at appear in both the Zod schema and the Sveltia config. rawbody exists only in Zod and body only in Sveltia](/uploads/blog/hello-world-schema-sheet.webp){width="1590" height="1736"}
 
 ![Silly Hamster holding lollipop with Sveltia logo](/uploads/sveltia-cms-silly-hamster.png "Will commit to main for lollipops"){width="260" height="265"}
 
-![How a post travels from the Sveltia editor to a visitor: a commit to GitHub, a Docker build on Dokploy, Nuxt Content and prerendering, then static HTML](/uploads/blog/hello-world-pipeline.webp){width="1600" height="2066"}
+![How a post travels from the Sveltia editor to a visitor: a commit to GitHub, a Docker build on Dokploy, Nuxt Content and prerendering, then static HTML](/uploads/blog/hello-world-pipeline-sheet.webp){width="1590" height="2056"}
 
 Publishing then looks like this:
 
