@@ -9,7 +9,7 @@
         <NuxtLink :to="`/skills/${skillSlug(category.stem)}`" class="group mt-6 block">
           <h2 v-reveal class="display text-5xl transition-colors group-hover:text-rose-ink md:text-7xl">{{ category.name }}</h2>
         </NuxtLink>
-        <ul class="mt-6 grid grid-cols-3 border-t border-l sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
+        <ul class="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
           <li v-for="(tool, toolIndex) in category.skills" :key="tool.name" v-reveal="toolIndex * 0.03">
             <SkillSwatch :tool="tool" />
           </li>

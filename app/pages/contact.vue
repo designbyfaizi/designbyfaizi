@@ -7,7 +7,7 @@
     <section class="sheet py-12 md:py-20">
       <motion.div
         data-enter
-        class="grid border border-foreground bg-card md:grid-cols-[minmax(0,2fr)_18px_minmax(0,1fr)]"
+        class="squircle grid overflow-hidden border border-foreground bg-card md:grid-cols-[minmax(0,2fr)_18px_minmax(0,1fr)]"
         :initial="{ opacity: 0, y: 30 }"
         :animate="{ opacity: 1, y: 0 }"
         :transition="{ ...gentle, delay: 0.3 }"
@@ -22,7 +22,7 @@
             :exit="{ opacity: 0 }"
           >
             <motion.p
-              class="display border-4 border-primary p-3 text-6xl text-rose-ink md:text-8xl"
+              class="display squircle-sm border-4 border-primary p-3 text-6xl text-rose-ink md:text-8xl"
               :initial="{ scale: 2.4, rotate: 10, opacity: 0 }"
               :animate="{ scale: 1, rotate: -5, opacity: 1 }"
               :transition="{ type: 'spring', stiffness: 400, damping: 16 }"
@@ -55,7 +55,7 @@
                   <motion.span
                     v-if="activeJob === job"
                     layout-id="job-kind"
-                    class="absolute inset-0 bg-primary"
+                    class="squircle-xs absolute inset-0 bg-primary"
                     :transition="snappy"
                   />
                   <span class="relative">{{ job }}</span>

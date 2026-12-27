@@ -12,14 +12,14 @@
           <motion.span
             v-if="active === group.key"
             layout-id="skill-tab"
-            class="absolute inset-0 bg-primary"
+            class="squircle-xs absolute inset-0 bg-primary"
             :transition="snappy"
           />
           <span class="relative">{{ group.label }}</span>
         </TabsTrigger>
       </TabsList>
     </Tabs>
-    <motion.ul layout class="mt-6 grid grid-cols-3 border-t border-l sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
+    <motion.ul layout class="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
       <AnimatePresence mode="popLayout" :initial="false">
         <motion.li
           v-for="tool in visibleTools"

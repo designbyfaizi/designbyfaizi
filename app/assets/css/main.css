@@ -120,9 +120,30 @@
   --color-paper: #f4efe6;
 }
 
+/* Corners are squircles: `squircle` for cards and pictures, `squircle-sm` for buttons,
+   `squircle-xs` for tags and small buttons. A squircle cuts less off a corner than a
+   circle of the same radius, so these numbers look smaller than they read. */
+@utility squircle {
+  border-radius: var(--corner);
+  corner-shape: squircle;
+}
+
+@utility squircle-sm {
+  border-radius: var(--corner-sm);
+  corner-shape: squircle;
+}
+
+@utility squircle-xs {
+  border-radius: var(--corner-xs);
+  corner-shape: squircle;
+}
+
 /* Two inks on paper. Rose is the design plate, black is the code plate. */
 :root {
   --radius: 0;
+  --corner: 0px;
+  --corner-sm: 0px;
+  --corner-xs: 0px;
   --background: #f4efe6;
   --foreground: #16120f;
   --card: #fbf8f2;
@@ -142,6 +163,15 @@
   --border: rgb(22 18 15 / 18%);
   --input: rgb(22 18 15 / 30%);
   --ring: var(--color-rose-500);
+}
+
+/* Browsers that can't draw squircles keep square corners rather than round ones. */
+@supports (corner-shape: squircle) {
+  :root {
+    --corner: 24px;
+    --corner-sm: 14px;
+    --corner-xs: 9px;
+  }
 }
 
 .dark {
@@ -326,6 +356,7 @@
 }
 
 .prose pre {
+  @apply squircle-sm;
   border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.875rem;
@@ -337,6 +368,8 @@
   font-size: 0.85em;
   font-weight: 500;
   padding: 0.15em 0.35em;
+  border-radius: calc(var(--corner-xs) * 0.6);
+  corner-shape: squircle;
 }
 
 .prose :not(pre) > code::before,

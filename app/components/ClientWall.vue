@@ -1,8 +1,8 @@
 <template>
   <section class="sheet py-16 md:py-28">
     <SheetLabel :number="number" :title="site.sections.clients" />
-    <ul class="mt-10 grid grid-cols-2 border-t border-l md:mt-16 md:grid-cols-4">
-      <li v-for="client in clients" :key="client.stem" v-reveal class="border-r border-b">
+    <ul class="mt-10 grid grid-cols-2 gap-2 md:mt-16 md:gap-3 md:grid-cols-4">
+      <li v-for="client in clients" :key="client.stem" v-reveal class="squircle overflow-hidden border">
         <component
           :is="client.url ? 'a' : 'div'"
           :href="client.url"
@@ -20,7 +20,7 @@
           />
         </component>
       </li>
-      <li v-reveal class="border-r border-b">
+      <li v-reveal class="squircle overflow-hidden border">
         <NuxtLink
           to="/contact"
           class="group flex aspect-3/2 flex-col items-center justify-center gap-1 p-6 text-center hover:bg-foreground hover:text-background"

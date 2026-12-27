@@ -3,7 +3,7 @@
     <span id="open-menu-label" hidden>Open menu</span>
     <DialogTrigger
       aria-labelledby="open-menu-label"
-      class="slug border border-foreground px-3 py-2 before:content-['Menu'] md:hidden"
+      class="slug squircle-xs border border-foreground px-3 py-2 before:content-['Menu'] md:hidden"
     />
     <DialogPortal>
       <DialogContent
@@ -20,7 +20,7 @@
           <DialogTitle class="sr-only">Menu</DialogTitle>
           <div class="flex items-center justify-between">
             <span class="slug">Design By Faizi</span>
-            <DialogClose class="slug border border-ink px-3 py-2">Close</DialogClose>
+            <DialogClose class="slug squircle-xs border border-ink px-3 py-2">Close</DialogClose>
           </div>
           <motion.ul
             class="my-8 flex flex-col gap-1"

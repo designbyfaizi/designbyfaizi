@@ -5,7 +5,7 @@
       :key="tag"
       as="li"
       variant="outline"
-      class="slug h-auto rounded-none border-foreground/40 px-2 py-1 text-[0.6875rem] font-normal"
+      class="slug h-auto border-foreground/40 px-2 py-1 text-[0.6875rem] font-normal"
     >
       {{ tag }}
     </Badge>

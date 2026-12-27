@@ -1,6 +1,6 @@
 <template>
   <motion.div
-    class="group relative flex aspect-square flex-col justify-between overflow-hidden border-r border-b p-2.5 md:p-3"
+    class="group squircle-sm relative flex aspect-square flex-col justify-between overflow-hidden border p-2.5 md:p-3"
     while-hover="hover"
   >
     <span class="absolute inset-x-0 bottom-0 h-0 bg-primary transition-[height] duration-300 ease-out group-hover:h-full" />

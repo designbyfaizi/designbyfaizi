@@ -1,7 +1,7 @@
 <template>
   <div
     ref="sheet"
-    class="relative overflow-hidden bg-primary select-none [-webkit-touch-callout:none]"
+    class="squircle relative overflow-hidden bg-primary select-none [-webkit-touch-callout:none]"
     @pointerenter="(event) => event.pointerType !== 'touch' && radius.set(RADIUS)"
     @pointermove="(event) => event.pointerType !== 'touch' && develop(event)"
     @pointerleave="(event) => event.pointerType !== 'touch' && radius.set(0)"

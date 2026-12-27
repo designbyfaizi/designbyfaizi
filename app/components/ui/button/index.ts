@@ -19,11 +19,11 @@ export const buttonVariants = cva(
         link: "text-rose-ink underline-offset-4 hover:underline",
       },
       size: {
-        "default": "h-11 px-5 text-xs",
-        "sm": "h-8 px-3 text-[0.6875rem]",
-        "lg": "h-14 px-7 text-sm",
-        "icon": "size-10",
-        "icon-sm": "size-7",
+        "default": "squircle-sm h-11 px-5 text-xs",
+        "sm": "squircle-xs h-8 px-3 text-[0.6875rem]",
+        "lg": "squircle-sm h-14 px-7 text-sm",
+        "icon": "squircle-sm size-10",
+        "icon-sm": "squircle-xs size-7",
       },
     },
     defaultVariants: {

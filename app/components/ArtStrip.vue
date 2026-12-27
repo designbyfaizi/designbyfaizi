@@ -19,7 +19,7 @@
       >
         <li v-for="(art, index) in artworks" :key="art.stem" class="w-[62vw] shrink-0 sm:w-[38vw] md:w-[24vw]">
           <NuxtLink to="/art" draggable="false" class="group relative block" @click.capture="blockClickAfterDrag">
-            <div class="relative aspect-square overflow-visible bg-white">
+            <div class="squircle relative aspect-square overflow-visible bg-white">
               <NuxtImg
                 format="webp"
                 :src="art.image"
@@ -27,7 +27,7 @@
                 width="640"
                 loading="lazy"
                 draggable="false"
-                class="size-full object-cover transition-transform duration-500 group-hover:-rotate-1"
+                class="squircle size-full object-cover transition-transform duration-500 group-hover:-rotate-1"
               />
               <GreasePencil v-if="art.picked" :delay="index * 0.05" />
             </div>

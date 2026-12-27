@@ -5,7 +5,7 @@
       <li
         v-for="(step, index) in site.process.steps"
         :key="step.title"
-        :class="['sticky grid min-h-[55vh] gap-6 border border-foreground p-6 md:grid-cols-12 md:p-10', plates[index % plates.length]]"
+        :class="['squircle sticky grid min-h-[55vh] gap-6 border border-foreground p-6 md:grid-cols-12 md:p-10', plates[index % plates.length]]"
         :style="{ top: `calc(4.5rem + ${index * 1.25}rem)` }"
       >
         <p class="slug md:col-span-12">Plate {{ index + 1 }} of {{ site.process.steps.length }}</p>

@@ -32,7 +32,7 @@
             <motion.span
               v-if="activeSeries === series"
               layout-id="art-tab"
-              class="absolute inset-0 bg-primary"
+              class="squircle-xs absolute inset-0 bg-primary"
               :transition="snappy"
             />
             <span class="relative">{{ series }}</span>
@@ -53,15 +53,15 @@
             :transition="snappy"
           >
             <button type="button" class="group block w-full text-left" @click="open(index)">
-              <div class="relative aspect-square bg-white">
-                <span class="absolute inset-0 bg-primary transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2" />
+              <div class="squircle relative aspect-square bg-white">
+                <span class="squircle absolute inset-0 bg-primary transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2" />
                 <NuxtImg
                   format="webp"
                   :src="piece.image"
                   :alt="`${piece.title}. ${piece.description}`"
                   width="640"
                   loading="lazy"
-                  class="relative size-full object-cover"
+                  class="squircle relative size-full object-cover"
                 />
                 <GreasePencil v-if="piece.picked" :delay="index * 0.03" />
               </div>
@@ -85,7 +85,7 @@
       >
         <article
           v-if="selected"
-          class="lightbox relative flex flex-col overflow-hidden border border-foreground bg-card max-sm:mt-auto max-sm:mb-6 sm:flex-row"
+          class="lightbox squircle relative flex flex-col overflow-hidden border border-foreground bg-card max-sm:mt-auto max-sm:mb-6 sm:flex-row"
         >
           <!-- Stays on one element so the current picture holds until the next is ready. -->
           <img

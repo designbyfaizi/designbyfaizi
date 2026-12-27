@@ -2,8 +2,8 @@
   <!-- The picture is the black plate and the rose one sits behind it. They start further out of
        register and close up as the sheet scrolls in; on hover they line up exactly. -->
   <div ref="frame" class="relative" @pointerenter="hover.set(1)" @pointerleave="hover.set(0)">
-    <motion.div aria-hidden="true" class="absolute inset-0 bg-primary" :style="{ x: offset, y: offset }" />
-    <div class="relative overflow-hidden border border-foreground bg-card">
+    <motion.div aria-hidden="true" class="squircle absolute inset-0 bg-primary" :style="{ x: offset, y: offset }" />
+    <div class="squircle relative overflow-hidden border border-foreground bg-card">
       <NuxtImg
         v-if="work.cover"
         format="webp"

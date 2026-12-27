@@ -15,14 +15,14 @@
               v-for="command in suggestions"
               :key="command"
               type="button"
-              class="slug border border-paper/40 px-2 py-1 normal-case transition-colors hover:border-primary hover:bg-primary hover:text-ink"
+              class="slug squircle-xs border border-paper/40 px-2 py-1 normal-case transition-colors hover:border-primary hover:bg-primary hover:text-ink"
               @click="run(command)"
             >
               {{ command }}
             </button>
           </div>
         </div>
-        <div class="flex h-[30rem] flex-col border border-paper/30 md:col-span-8 md:h-[32rem]" @click="focusInput">
+        <div class="squircle flex h-[30rem] flex-col overflow-hidden border border-paper/30 md:col-span-8 md:h-[32rem]" @click="focusInput">
           <div class="slug flex items-center justify-between border-b border-paper/30 px-3 py-2 normal-case">
             <span>fish — designbyfaizi@world</span>
             <span class="size-2 bg-primary" />

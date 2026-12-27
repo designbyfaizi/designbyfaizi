@@ -8,7 +8,7 @@
       </Button>
     </PageHero>
     <section class="sheet py-14 md:py-24">
-      <ul class="grid grid-cols-3 border-t border-l sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
+      <ul class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
         <li v-for="(tool, index) in category!.skills" :key="tool.name" v-reveal="index * 0.03">
           <SkillSwatch :tool="tool" />
         </li>

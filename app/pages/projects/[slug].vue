@@ -43,12 +43,12 @@
 
       <section v-if="project!.highlights?.length" class="sheet pt-20 md:pt-32">
         <SheetLabel :number="sheetOf('highlights')" title="What it does" />
-        <ul class="mt-10 grid border-t border-l sm:grid-cols-2 md:mt-14" :class="project!.highlights.length % 3 === 0 && 'lg:grid-cols-3'">
+        <ul class="mt-10 grid gap-3 sm:grid-cols-2 md:mt-14" :class="project!.highlights.length % 3 === 0 && 'lg:grid-cols-3'">
           <li
             v-for="(highlight, index) in project!.highlights"
             :key="highlight.title"
             v-reveal="(index % 3) * 0.05"
-            class="border-r border-b p-6 md:p-8 md:pb-12"
+            class="squircle border p-6 md:p-8 md:pb-12"
           >
             <span class="slug text-rose-ink">{{ String(index + 1).padStart(2, "0") }}</span>
             <h3 class="display mt-6 text-3xl md:mt-12 md:text-4xl">{{ highlight.title }}</h3>
@@ -80,7 +80,7 @@
                 :alt="picture.caption"
                 :width="index === 0 ? 1800 : 1100"
                 loading="lazy"
-                class="block h-auto w-full border border-foreground [aspect-ratio:auto_8/5]"
+                class="squircle block h-auto w-full border border-foreground [aspect-ratio:auto_8/5]"
               />
               <figcaption class="slug mt-3 flex gap-3">
                 <span class="text-rose-ink">{{ index + 1 }}A</span>{{ picture.caption }}
