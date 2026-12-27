@@ -93,7 +93,7 @@ const typed = ref("");
 const pages: Record<string, string> = {
   home: "/",
   projects: "/projects",
-  creations: "/creations",
+  creations: "/projects#creations",
   skills: "/skills",
   blog: "/blog",
   art: "/art",

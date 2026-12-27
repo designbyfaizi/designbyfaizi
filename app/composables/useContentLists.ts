@@ -3,6 +3,11 @@ export const useProjects = () =>
     getCachedData: fromPayload,
   });
 
+export const useCreations = () =>
+  useAsyncData("creations", () => queryCollection("creation").order("date", "DESC").all(), {
+    getCachedData: fromPayload,
+  });
+
 export const useClients = () =>
   useAsyncData("clients", () => queryCollection("client").order("order", "ASC").all(), {
     getCachedData: fromPayload,

@@ -17,7 +17,7 @@
         />
       </div>
       <div class="mt-16 flex justify-end md:mt-24">
-        <Button :as="NuxtLink" to="/projects" variant="outline">All projects</Button>
+        <Button :as="NuxtLink" to="/projects" variant="outline">All work</Button>
       </div>
     </section>
 

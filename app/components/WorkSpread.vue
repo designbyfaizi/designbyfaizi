@@ -17,7 +17,7 @@
           :alt="`${project.title} website`"
           width="1100"
           loading="lazy"
-          class="block h-auto w-full transition-transform duration-700 group-hover:scale-105"
+          class="block h-auto w-full transition-transform duration-700 [aspect-ratio:auto_8/5] group-hover:scale-105"
         />
       </div>
     </a>

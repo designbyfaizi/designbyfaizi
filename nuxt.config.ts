@@ -97,6 +97,8 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    // Creations used to be its own page.
+    "/creations": { redirect: { to: "/projects#creations", statusCode: 301 } },
     // Resized images have no hash in their URL, so they are cached for 30 days rather
     // than forever: a replaced picture shows up after that.
     "/_ipx/**": { headers: { "cache-control": "public, max-age=2592000" } },

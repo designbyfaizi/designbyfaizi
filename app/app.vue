@@ -19,6 +19,7 @@ import "vue-sonner/style.css";
 import bricolage from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url";
 
 const site = useSite();
+const router = useRouter();
 useThemeSwitch();
 
 const wipe = useTemplateRef("wipe");
@@ -41,7 +42,10 @@ const pageTransition = {
     (wipe.value?.cover() ?? Promise.resolve()).finally(done);
   },
   onEnter(_el: Element, done: () => void) {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const { hash } = router.currentRoute.value;
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
     (wipe.value?.reveal() ?? Promise.resolve()).finally(done);
   },
 };

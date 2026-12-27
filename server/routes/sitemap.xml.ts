@@ -10,7 +10,6 @@ export default defineEventHandler(async (event) => {
   const paths = [
     "/",
     "/projects",
-    "/creations",
     "/skills",
     "/blog",
     "/art",

@@ -107,6 +107,7 @@ export default defineContentConfig({
         type: z.string(),
         description: z.string(),
         image: z.string(),
+        cover: z.string().optional(),
         url: z.string().url().optional(),
         github_url: z.string().url().optional(),
         tags: z.array(z.string()),
