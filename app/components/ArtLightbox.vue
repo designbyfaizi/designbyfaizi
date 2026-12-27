@@ -162,8 +162,9 @@ const planFlight = (thumb: HTMLImageElement | null | undefined) => {
       corner: (parseFloat(getComputedStyle(thumb).borderTopLeftRadius) || 0) / start,
       corners: [styles.borderTopLeftRadius, styles.borderTopRightRadius, styles.borderBottomRightRadius, styles.borderBottomLeftRadius].map((radius) => parseFloat(radius) || 0),
     };
-    hidden = thumb;
-    thumb.style.visibility = "hidden";
+    // The whole frame, so the plate behind the picture does not show while it is away.
+    hidden = thumb.parentElement ?? thumb;
+    hidden.style.visibility = "hidden";
   }
   revision.set(revision.get() + 1);
 };
