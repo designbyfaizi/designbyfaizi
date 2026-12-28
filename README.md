@@ -42,7 +42,7 @@ arch in ~
     <b>
     <i>Please consider giving me a tip. :)</i>
     <br>
-    <a href="https://ko-fi.com/designbyfaizi">❤️ Ko-Fi</a> |
+    <a href="https://ko-fi.com/khakcsar">❤️ Ko-Fi</a> |
     <a href="https://paypal.me/designbyfaizi">💸 PayPal</a>
   </sup>
 </samp>
