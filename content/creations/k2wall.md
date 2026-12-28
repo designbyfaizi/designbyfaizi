@@ -33,11 +33,11 @@ highlights:
   - title: Made for the keyboard
     text: Shortcuts for nearly everything, plus a command search for when you forget them.
 gallery:
-  - image: /uploads/projects/k2wall-studio-dark.jpg
-    caption: The studio, with layouts on the left and layers on the right
-  - image: /uploads/projects/k2wall-variations-dark.jpg
+  - image: /uploads/projects/k2wall-studio-layers.jpg
+    caption: The studio, with a shape selected and its settings on the left
+  - image: /uploads/projects/k2wall-studio-variations.jpg
     caption: Nine variations to pick from
-  - image: /uploads/projects/k2wall-export-dark.jpg
+  - image: /uploads/projects/k2wall-studio-export.jpg
     caption: Exporting for several screens at once
 ---
 
