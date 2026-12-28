@@ -2,7 +2,7 @@
   <div class="relative flex min-h-svh flex-col">
     <SiteHeader />
     <main class="sheet relative flex flex-1 flex-col justify-center overflow-hidden pt-24 pb-16">
-      <CropMarks />
+      <CropMarks below-header />
       <p class="slug text-rose-ink">Misprint</p>
       <h1 class="mt-6">
         <OverprintText :text="String(error?.statusCode ?? 404)" class="mega" :plate="26" />

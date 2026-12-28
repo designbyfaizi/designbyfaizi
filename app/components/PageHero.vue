@@ -1,6 +1,6 @@
 <template>
   <section class="sheet overflow-hidden border-b pt-24 pb-10 md:pt-28 md:pb-14">
-    <CropMarks />
+    <CropMarks below-header />
     <SheetLabel number="01" :title="label" as="span" />
     <h1 class="mt-8 md:mt-12">
       <OverprintText :text="title" class="display text-[23vw] md:text-[17vw]" :plate="plate" />

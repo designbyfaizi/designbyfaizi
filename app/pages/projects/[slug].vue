@@ -2,7 +2,7 @@
   <main>
     <article>
       <header class="sheet overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16">
-        <CropMarks />
+        <CropMarks below-header />
         <ProjectSign
           v-if="project!.emblem"
           :emblem="project!.emblem"

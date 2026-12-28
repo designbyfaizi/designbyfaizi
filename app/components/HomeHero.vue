@@ -1,6 +1,6 @@
 <template>
-  <section class="sheet relative flex min-h-svh flex-col justify-between overflow-hidden pt-20 pb-6 md:pb-8">
-    <CropMarks />
+  <section class="sheet relative flex min-h-svh flex-col justify-between overflow-hidden pt-22 pb-6 md:pt-20 md:pb-8">
+    <CropMarks below-header />
 
     <div class="slug grid grid-cols-2 gap-y-1 md:grid-cols-4">
       <span class="text-rose-ink">Sheet 01</span>

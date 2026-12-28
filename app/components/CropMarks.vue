@@ -1,5 +1,8 @@
 <template>
-  <div class="pointer-events-none absolute inset-2 text-foreground/40 md:inset-3" aria-hidden="true">
+  <div
+    :class="['pointer-events-none absolute inset-2 text-foreground/40 md:inset-3', belowHeader && 'top-[calc(3.5rem+9px)] md:top-[calc(3.5rem+13px)]']"
+    aria-hidden="true"
+  >
     <svg
       v-for="corner in corners"
       :key="corner"
@@ -14,6 +17,9 @@
 </template>
 
 <script setup lang="ts">
+// At the top of a page the marks start under the fixed header (h-14 and its border), not behind it.
+defineProps<{ belowHeader?: boolean }>();
+
 const corners = [
   "top-0 left-0",
   "top-0 right-0 -scale-x-100",

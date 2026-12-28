@@ -10,7 +10,7 @@
 
     <article>
       <header class="sheet overflow-hidden pt-24 pb-10 md:pt-28">
-        <CropMarks />
+        <CropMarks below-header />
         <div class="slug flex flex-wrap items-center gap-x-5 gap-y-1">
           <NuxtLink to="/blog" class="hover:text-rose-ink">
             <Icon name="lucide:arrow-left" class="mr-1 inline size-3.5" />Journal
