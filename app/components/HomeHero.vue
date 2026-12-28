@@ -1,6 +1,7 @@
 <template>
-  <section class="sheet relative flex min-h-svh flex-col justify-between overflow-hidden pt-22 pb-6 md:pt-20 md:pb-8">
-    <CropMarks below-header />
+  <section class="sheet relative flex min-h-svh flex-col justify-between overflow-hidden pt-22 pb-12 md:pt-20 md:pb-14">
+    <!-- The marquee below overlaps the hero by 0.75rem, so the bottom marks sit that much higher. -->
+    <CropMarks below-header class="bottom-5 md:bottom-6" />
 
     <div class="slug grid grid-cols-2 gap-y-1 md:grid-cols-4">
       <span class="text-rose-ink">Sheet 01</span>

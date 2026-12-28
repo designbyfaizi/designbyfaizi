@@ -1,5 +1,5 @@
 <template>
-  <section class="sheet pb-16 md:pb-28">
+  <section class="sheet py-16 md:py-28">
     <SheetLabel number="04" :title="site.process.title" />
     <ol class="mt-10 flex flex-col gap-6 md:mt-16">
       <li
