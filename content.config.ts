@@ -5,12 +5,16 @@ const pageIntro = z.object({ heading: z.string(), intro: z.string() });
 
 const date = z.coerce.date();
 
+// Worked out from the picture by modules/image-accent.ts, so it is not a CMS field.
+const accent = z.string().optional();
+
 const work = z.object({
   title: z.string(),
   type: z.string(),
   description: z.string(),
   image: z.string(),
   cover: z.string().optional(),
+  accent,
   role: z.string().optional(),
   tags: z.array(z.string()),
   date,
@@ -135,6 +139,7 @@ export default defineContentConfig({
         series: z.string(),
         description: z.string(),
         image: z.string(),
+        accent,
         link: z.string().url().optional(),
         order: z.number(),
       }),

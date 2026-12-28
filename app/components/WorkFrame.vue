@@ -1,8 +1,8 @@
 <template>
-  <!-- The picture is the black plate and the rose one sits behind it. They start further out of
+  <!-- The picture is the black plate and a plate in its accent colour sits behind it. They start further out of
        register and close up as the sheet scrolls in; on hover they line up exactly. -->
   <div ref="frame" class="relative" @pointerenter="hover.set(1)" @pointerleave="hover.set(0)">
-    <motion.div aria-hidden="true" class="squircle absolute inset-0 bg-primary" :style="{ x: offset, y: offset }" />
+    <motion.div aria-hidden="true" class="squircle absolute inset-0 bg-(--plate)" :style="{ '--plate': plateColor(work.accent), x: offset, y: offset }" />
     <div class="squircle relative overflow-hidden border framed bg-card">
       <motion.div v-if="work.cover" :style="{ scale: zoom }">
         <NuxtImg
@@ -27,7 +27,7 @@ import { usePreferredReducedMotion } from "@vueuse/core";
 import { snappy } from "@/lib/motion";
 
 withDefaults(
-  defineProps<{ work: Pick<WorkItem, "cover" | "image">; alt: string; width?: number; eager?: boolean }>(),
+  defineProps<{ work: Pick<WorkItem, "cover" | "image" | "accent">; alt: string; width?: number; eager?: boolean }>(),
   { width: 1100 },
 );
 

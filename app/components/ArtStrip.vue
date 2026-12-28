@@ -19,7 +19,7 @@
       >
         <li v-for="(art, index) in artworks" :key="art.stem" class="w-[62vw] shrink-0 sm:w-[38vw] md:w-[24vw]">
           <NuxtLink to="/art" draggable="false" class="group relative block" @click.capture="(event: MouseEvent) => openArt(event, index)" @pointerenter="lightbox?.warm(index)">
-            <div class="squircle relative aspect-square overflow-visible bg-white">
+            <div class="squircle relative aspect-square">
               <NuxtImg
                 format="webp"
                 :src="art.image"
@@ -28,7 +28,7 @@
                 width="640"
                 loading="lazy"
                 draggable="false"
-                class="squircle size-full object-cover transition-transform duration-500 group-hover:-rotate-1"
+                class="squircle size-full bg-white object-cover transition-transform duration-500 group-hover:-rotate-1"
               />
             </div>
             <p class="slug mt-2 flex justify-between gap-3">

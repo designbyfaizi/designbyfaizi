@@ -4,7 +4,7 @@ import type { CreationCollectionItem } from "@nuxt/content";
 // loads on its own page.
 export type WorkItem = Pick<
   CreationCollectionItem,
-  "path" | "title" | "type" | "description" | "image" | "cover" | "url" | "github_url" | "tags" | "date"
+  "path" | "title" | "type" | "description" | "image" | "cover" | "accent" | "url" | "github_url" | "tags" | "date"
 >;
 
 export const useProjects = () =>
@@ -12,7 +12,7 @@ export const useProjects = () =>
     "projects",
     () =>
       queryCollection("project")
-        .select("path", "title", "type", "description", "image", "cover", "url", "tags", "date")
+        .select("path", "title", "type", "description", "image", "cover", "accent", "url", "tags", "date")
         .order("date", "DESC")
         .all(),
     { getCachedData: fromPayload },
@@ -23,7 +23,7 @@ export const useCreations = () =>
     "creations",
     () =>
       queryCollection("creation")
-        .select("path", "title", "type", "description", "image", "cover", "url", "github_url", "tags", "date")
+        .select("path", "title", "type", "description", "image", "cover", "accent", "url", "github_url", "tags", "date")
         .order("date", "DESC")
         .all(),
     { getCachedData: fromPayload },

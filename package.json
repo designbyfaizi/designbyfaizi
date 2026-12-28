@@ -48,6 +48,7 @@
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.3.1",
     "@types/nodemailer": "^8.0.2",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.1",
     "typescript": "^5.9.0"
   },

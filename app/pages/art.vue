@@ -53,8 +53,9 @@
             :transition="snappy"
           >
             <button type="button" class="group block w-full text-left" aria-haspopup="dialog" @click="lightbox?.open(index)" @pointerenter="lightbox?.warm(index)">
-              <div class="squircle relative aspect-square bg-white">
-                <span class="squircle absolute inset-0 bg-primary transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2" />
+              <div class="squircle relative aspect-square">
+                <!-- 1px smaller than the picture, so no colour shows around its corners at rest. -->
+                <span :style="{ '--plate': plateColor(piece.accent) }" class="squircle absolute inset-px bg-(--plate) transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2" />
                 <NuxtImg
                   format="webp"
                   :src="piece.image"
@@ -62,7 +63,7 @@
                   :alt="`${piece.title}. ${piece.description}`"
                   width="640"
                   loading="lazy"
-                  class="squircle relative size-full object-cover"
+                  class="squircle relative size-full bg-white object-cover"
                 />
               </div>
               <p class="slug mt-2 flex justify-between gap-3">

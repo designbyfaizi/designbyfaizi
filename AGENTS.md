@@ -36,6 +36,8 @@ Work lives in two collections, `content/projects/` (client work) and `content/cr
 
 `nuxt.config.ts` reads `content/skills/*.yml` at config time and bundles the icons named there. A skill icon from a set outside `iconSets` still works but loads from Iconify at runtime.
 
+The plate behind a project cover or artwork uses the picture's own accent colour. `modules/image-accent.ts` works it out when the content is built and fills in `accent`, which is in `content.config.ts` but deliberately not in the CMS. Use it through `plateColor()` (`app/utils/plateColor.ts`), which gives black and white pictures a neutral grey. Parsed content is cached in `.data`, so locally, a picture replaced under the same file name keeps its old colour until its content file changes.
+
 ### Data loading
 
 Pages are prerendered (`crawlLinks: true`) and the browser should never query the content database. Follow the existing pattern when loading content:
