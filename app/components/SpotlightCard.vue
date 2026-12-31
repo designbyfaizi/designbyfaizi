@@ -1,6 +1,6 @@
 <template>
   <motion.li
-    class="group relative mb-1 flex h-full flex-col items-start gap-4 overflow-hidden rounded-xl border border-foreground/10 bg-accent/30 p-4 dark:bg-card"
+    class="group relative mb-1 flex h-full flex-col items-start gap-4 overflow-hidden rounded-xl border bg-accent/30 p-4 dark:bg-card"
     :while-hover="{ y: -3 }"
     :transition="snappy"
     @pointermove="follow"

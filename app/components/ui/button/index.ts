@@ -14,7 +14,7 @@ export const buttonVariants = cva(
         default: `bg-foreground text-background shadow-[4px_4px_0_var(--primary)] hover:shadow-[0_0_0_var(--primary)] ${plate}`,
         rose: `bg-primary text-ink shadow-[4px_4px_0_var(--foreground)] hover:shadow-[0_0_0_var(--foreground)] ${plate}`,
         onRose: `bg-ink text-paper shadow-[4px_4px_0_var(--color-paper)] hover:shadow-[0_0_0_var(--color-paper)] ${plate}`,
-        outline: "border border-foreground transition-colors hover:bg-foreground hover:text-background",
+        outline: "border transition-colors hover:bg-foreground hover:text-background",
         ghost: "transition-colors hover:text-rose-ink",
         link: "text-rose-ink underline-offset-4 hover:underline",
       },

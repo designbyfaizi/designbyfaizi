@@ -3,7 +3,7 @@
     <span id="open-menu-label" hidden>Open menu</span>
     <DialogTrigger
       aria-labelledby="open-menu-label"
-      class="border-foreground before:content-['Menu'] md:hidden"
+      class="before:content-['Menu'] md:hidden"
       :class="toggle"
     />
     <DialogPortal>

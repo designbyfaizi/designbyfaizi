@@ -36,11 +36,11 @@
       </div>
 
       <dl class="sheet mt-16 grid gap-y-8 md:mt-24 md:grid-cols-12 md:gap-x-8">
-        <div v-for="fact in facts" :key="fact.name" class="border-t border-foreground pt-3 md:col-span-3">
+        <div v-for="fact in facts" :key="fact.name" class="border-t pt-3 md:col-span-3">
           <dt class="slug text-rose-ink">{{ fact.name }}</dt>
           <dd class="mt-3 font-serif text-xl leading-snug">{{ fact.value }}</dd>
         </div>
-        <div :class="['border-t border-foreground pt-3', facts.length > 2 ? 'md:col-span-3' : 'md:col-span-6']">
+        <div :class="['border-t pt-3', facts.length > 2 ? 'md:col-span-3' : 'md:col-span-6']">
           <dt class="slug text-rose-ink">Built with</dt>
           <dd class="mt-3"><TagList :tags="project!.tags" /></dd>
         </div>

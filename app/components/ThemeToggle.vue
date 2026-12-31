@@ -8,7 +8,7 @@
     @click="toggleTheme"
   >
     <span class="dark:text-muted-foreground">Paper</span>
-    <span class="squircle-xs flex h-4 w-8 border border-foreground p-px">
+    <span class="squircle-xs flex h-4 w-8 border p-px">
       <span class="size-3 rounded-[calc(var(--corner-xs)*0.6)] bg-(--knob,var(--primary)) [corner-shape:squircle] transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none dark:translate-x-4" />
     </span>
     <span class="text-muted-foreground dark:text-foreground">Ink</span>

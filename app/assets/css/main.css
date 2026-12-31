@@ -182,8 +182,8 @@
 /* A bordered picture. The line under the picture's edge fills the sliver that shows between the
    border and the picture when the box lands between two pixels. */
 @utility framed {
-  border-color: var(--foreground);
-  box-shadow: inset 0 0 0 0.5px var(--foreground);
+  border-color: var(--border);
+  box-shadow: inset 0 0 0 0.5px var(--border);
 }
 
 /* Two inks on paper. Rose is the design plate, black is the code plate. */

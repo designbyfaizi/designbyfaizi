@@ -7,7 +7,7 @@
     <section class="sheet py-12 md:py-20">
       <motion.div
         data-enter
-        class="squircle grid overflow-hidden border border-foreground bg-card md:grid-cols-[minmax(0,2fr)_18px_minmax(0,1fr)]"
+        class="squircle grid overflow-hidden border bg-card md:grid-cols-[minmax(0,2fr)_18px_minmax(0,1fr)]"
         :initial="{ opacity: 0, y: 30 }"
         :animate="{ opacity: 1, y: 0 }"
         :transition="{ ...gentle, delay: 0.3 }"
@@ -124,7 +124,7 @@ import { gentle, snappy } from "@/lib/motion";
 const site = useSite();
 
 const fieldClass =
-  "mt-1 h-auto rounded-none border-0 border-b border-foreground bg-transparent px-0 py-2 font-serif text-xl focus-visible:border-primary focus-visible:ring-0 md:text-xl dark:bg-transparent";
+  "mt-1 h-auto rounded-none border-0 border-b bg-transparent px-0 py-2 font-serif text-xl focus-visible:border-primary focus-visible:ring-0 md:text-xl dark:bg-transparent";
 
 const jobs = ["Job offer", "Project", "Say hello"] as const;
 const activeJob = ref<(typeof jobs)[number]>(jobs[0]);

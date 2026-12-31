@@ -14,7 +14,7 @@
         <article v-if="selected" class="lightbox relative flex flex-col p-px max-sm:mt-auto max-sm:mb-6 sm:flex-row">
           <motion.div
             aria-hidden="true"
-            class="squircle absolute inset-0 border border-foreground bg-card"
+            class="squircle absolute inset-0 border bg-card"
             :style="{ opacity: card }"
           />
           <!-- Stays on one element so the current picture holds until the next is ready. -->
