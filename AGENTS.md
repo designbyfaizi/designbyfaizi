@@ -57,7 +57,7 @@ A new page must be linked from somewhere to be prerendered. Add it to the hardco
 - `routes/sitemap.xml.ts`, `routes/feed.xml.ts`: generated from content and prerendered.
 - `api/auth/`: "Sign in with GitHub" for the CMS at `/admin`. `index.get.ts` sends the popup to GitHub, and `callback.get.ts` swaps the code for a token and passes it back to the CMS window. `backend.base_url` in `public/admin/config.yml` points here; without it Sveltia uses Netlify's sign-in, which fails off Netlify.
 
-`/art` is entirely content-driven: artwork is managed in the CMS and stored in `content/art/`. The optional `link` field is the Instagram post, shown as a "View on Instagram" link in the lightbox. `ArtLightbox.vue` (Art page and home strip) grows the picture out of its thumbnail, found by `data-thumb`, with a single Motion spring that also runs the close. There is no Instagram API integration.
+`/art` is entirely content-driven: artwork is managed in the CMS and stored in `content/art/`. The optional `link` field is the Instagram post, shown as a "View on Instagram" link in the lightbox. `ArtLightbox.vue` (Art page and home strip) grows the whole card out of its thumbnail, found by `data-thumb`: it starts cropped to the picture and the crop opens to uncover the text, with a single Motion spring that also runs the close. There is no Instagram API integration.
 
 ### Components
 

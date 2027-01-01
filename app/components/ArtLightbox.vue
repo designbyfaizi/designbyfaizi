@@ -11,25 +11,26 @@
         @click.self="close()"
         @open-auto-focus="focusSelf"
       >
-        <article v-if="selected" class="lightbox relative flex flex-col p-px max-sm:mt-auto max-sm:mb-6 sm:flex-row">
-          <motion.div
-            aria-hidden="true"
-            class="squircle absolute inset-0 border bg-card"
-            :style="{ opacity: card }"
-          />
+        <motion.article
+          v-if="selected"
+          ref="card"
+          class="lightbox relative flex flex-col p-px max-sm:mt-auto max-sm:mb-6 sm:flex-row"
+          :style="{ x, y, scale, clipPath, transformOrigin, opacity: cardOpacity }"
+        >
+          <div aria-hidden="true" class="squircle absolute inset-0 border bg-card" />
           <!-- Stays on one element so the current picture holds until the next is ready. -->
-          <motion.img
+          <img
             ref="picture"
             :src="large(selected.image)"
             :alt="selected.title"
             :width="size.width"
             :height="size.height"
             :class="['lightbox-art relative z-10 block shrink-0 object-contain sm:object-cover', isLoading && 'is-loading']"
-            :style="{ x, y, scale, clipPath, opacity: pictureOpacity, backgroundImage: preview }"
+            :style="{ backgroundImage: preview }"
             @load="isLoading = false"
             @error="isLoading = false"
           />
-          <motion.div class="lightbox-text relative flex min-h-0 flex-initial flex-col p-5 sm:flex-1 lg:p-8" :style="{ opacity: text, y: textY }">
+          <motion.div class="lightbox-text relative flex min-h-0 flex-initial flex-col p-5 sm:flex-1 lg:p-8" :style="{ opacity: text }">
             <AnimatePresence mode="wait" :initial="false">
               <motion.div
                 :key="selected.stem"
@@ -56,7 +57,7 @@
               <Icon name="lucide:x" class="size-4" />
             </Button>
           </motion.div>
-        </article>
+        </motion.article>
         <motion.div class="flex gap-2 max-sm:mb-6" :style="{ opacity: text }">
           <Button variant="outline" size="sm" class="bg-card" @click="step(-1)">Previous</Button>
           <Button variant="outline" size="sm" class="bg-card" @click="step(1)">Next</Button>
@@ -94,15 +95,17 @@ const isLoading = ref(false);
 const current = ref(0);
 const direction = ref(1);
 const selected = computed(() => props.pieces[current.value]);
-const picture = useTemplateRef<{ $el: HTMLImageElement }>("picture");
+const picture = useTemplateRef<HTMLImageElement>("picture");
+const card = useTemplateRef<{ $el: HTMLElement }>("card");
 // Holds the picture's shape until the large file arrives.
 const size = reactive({ width: 640, height: 640 });
 const preview = ref("none");
 
 // One spring runs the whole thing: 0 is the thumbnail on the page, 1 is the open lightbox.
-// The large picture itself starts at the thumbnail's place, size and crop. It scales evenly
-// while the crop opens up, so it is never stretched, and closing midway just turns it around.
-type Flight = { x: number; y: number; scale: number; insetX: number; insetY: number; corner: number; corners: number[] };
+// The whole card starts out scaled and cropped so that only its picture shows, exactly over the
+// thumbnail. It scales evenly while the crop opens up to uncover the text, so nothing is ever
+// stretched, and closing midway just turns it around.
+type Flight = { x: number; y: number; scale: number; origin: string; insets: number[]; corner: number; endCorner: number };
 let flight: Flight | null = null;
 const progress = useMotionValue(0);
 const revision = useMotionValue(0);
@@ -115,18 +118,21 @@ const follow = <T extends string | number>(value: (at: number) => T) =>
 const x = follow((at) => (flight ? mix(flight.x, 0, at) : 0));
 const y = follow((at) => (flight ? mix(flight.y, 0, at) : 0));
 const scale = follow((at) => (flight ? mix(flight.scale, 1, at) : mix(0.96, 1, at)));
+const transformOrigin = follow(() => flight?.origin ?? "50% 50%");
 const clipPath = follow((at) => {
   if (!flight || at === 1) return "none";
-  const open = Math.min(1, at);
-  const { insetX, insetY, corner, corners } = flight;
-  const round = corners.map((end) => `${mix(corner, end, open)}px`).join(" ");
-  return `inset(${insetY * (1 - open)}px ${insetX * (1 - open)}px round ${round})`;
+  // The springs overshoot. The card may move past its place, but the crop stays within it.
+  const open = Math.min(1, Math.max(0, at));
+  const insets = flight.insets.map((inset) => `${inset * (1 - open)}px`).join(" ");
+  return `inset(${insets} round ${mix(flight.corner, flight.endCorner, open)}px)`;
 });
-const pictureOpacity = follow((at) => (!ready.get() ? 0 : flight ? 1 : between(at, 0, 0.6)));
+const cardOpacity = follow((at) => (!ready.get() ? 0 : flight ? 1 : between(at, 0, 0.6)));
 const veil = follow((at) => between(at, 0, 0.7));
-const card = follow((at) => between(at, 0.35, 0.9));
-const text = follow((at) => between(at, 0.55, 1));
-const textY = follow((at) => 14 * (1 - between(at, 0.55, 1)));
+const text = follow((at) => between(at, 0.2, 0.8));
+
+// A crop has round corners. This much of a squircle's radius follows its curve closely.
+const ROUND = 0.54;
+const cornerOf = (element: Element) => (parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0) * ROUND;
 
 let hidden: HTMLElement | null = null;
 const putBack = () => {
@@ -137,30 +143,38 @@ const putBack = () => {
 const planFlight = (thumb: HTMLImageElement | null | undefined) => {
   putBack();
   flight = null;
-  const target = picture.value?.$el;
+  const target = picture.value;
+  const box = card.value?.$el;
   const from = thumb?.getBoundingClientRect();
   // Nothing to fly to when the thumbnail is off to the side, as in the strip on the home page.
   const onScreen = from && from.width > 0 && from.left < innerWidth && from.right > 0 && from.top < innerHeight && from.bottom > 0;
-  if (target && thumb && onScreen) {
-    revision.set(revision.get() + 1);
-    const to = { left: 0, top: 0, width: target.offsetWidth, height: target.offsetHeight };
-    const frame = target.offsetParent!.getBoundingClientRect();
-    to.left = frame.left + target.offsetLeft;
-    to.top = frame.top + target.offsetTop;
+  if (target && box && thumb && onScreen) {
+    // Measured where they come to rest, whatever the spring is doing.
+    const { transform } = box.style;
+    box.style.transform = "none";
+    const whole = box.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    box.style.transform = transform;
     const natural = { width: thumb.naturalWidth || 1, height: thumb.naturalHeight || 1 };
     const fit = getComputedStyle(target).objectFit === "contain" ? Math.min : Math.max;
     const shown = Math.max(from.width / natural.width, from.height / natural.height);
     const opened = fit(to.width / natural.width, to.height / natural.height);
     const start = shown / opened;
-    const styles = getComputedStyle(target);
+    const centre = { x: to.left + to.width / 2, y: to.top + to.height / 2 };
+    const half = { x: Math.min(to.width, from.width / start) / 2, y: Math.min(to.height, from.height / start) / 2 };
     flight = {
-      x: from.left + from.width / 2 - (to.left + to.width / 2),
-      y: from.top + from.height / 2 - (to.top + to.height / 2),
+      x: from.left + from.width / 2 - centre.x,
+      y: from.top + from.height / 2 - centre.y,
       scale: start,
-      insetX: Math.max(0, (to.width - from.width / start) / 2),
-      insetY: Math.max(0, (to.height - from.height / start) / 2),
-      corner: (parseFloat(getComputedStyle(thumb).borderTopLeftRadius) || 0) / start,
-      corners: [styles.borderTopLeftRadius, styles.borderTopRightRadius, styles.borderBottomRightRadius, styles.borderBottomLeftRadius].map((radius) => parseFloat(radius) || 0),
+      origin: `${centre.x - whole.left}px ${centre.y - whole.top}px`,
+      insets: [
+        centre.y - half.y - whole.top,
+        whole.right - centre.x - half.x,
+        whole.bottom - centre.y - half.y,
+        centre.x - half.x - whole.left,
+      ],
+      corner: cornerOf(thumb) / start,
+      endCorner: cornerOf(box.firstElementChild!),
     };
     // The whole frame, so the plate behind the picture does not show while it is away.
     hidden = thumb.parentElement ?? thumb;
@@ -191,7 +205,7 @@ const open = async (index: number) => {
   progress.jump(0);
   ready.jump(0);
   isOpen.value = true;
-  for (let tries = 0; tries < 10 && !picture.value?.$el?.offsetWidth; tries++) await nextTick();
+  for (let tries = 0; tries < 10 && !picture.value?.offsetWidth; tries++) await nextTick();
   if (!motionOff()) planFlight(thumb);
   ready.set(1);
   if (motionOff()) progress.jump(1);
@@ -264,6 +278,7 @@ defineExpose({ open, warm });
   box-sizing: content-box;
   width: 94vw;
   max-height: var(--frame);
+  will-change: transform, clip-path;
 }
 
 .lightbox-art {
@@ -274,7 +289,6 @@ defineExpose({ open, warm });
   corner-shape: var(--bend);
   background: center / contain no-repeat;
   transition: filter 0.2s;
-  will-change: transform, clip-path;
 }
 
 .lightbox-art.is-loading {
